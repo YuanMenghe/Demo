@@ -137,6 +137,7 @@ jobs:
           mkdir -p site/ex-partner-fugitive
           mkdir -p site/ex-partner-london
           mkdir -p site/madrid-esmo-2026
+          mkdir -p site/paoye-twenty-years
           mkdir -p site/feishu-md-fixer
 
           # medical-copilot (built React app)
@@ -189,6 +190,11 @@ jobs:
           # 按要求不加入 Hub 导航，只通过直链访问。
           cp -r madrid-esmo-2026/* site/madrid-esmo-2026/
           rm -f site/madrid-esmo-2026/README.md
+
+          # paoye-twenty-years / 炮爷长文阅读页（静态页）
+          # 不加入 Hub 导航，只通过直链访问。README 不发布。
+          cp -r paoye-twenty-years/* site/paoye-twenty-years/
+          rm -f site/paoye-twenty-years/README.md
 
           # feishu-md-fixer / NOAH Markdown 助手（Vite，base 为相对路径）
           cp -r feishu-md-fixer/dist/* site/feishu-md-fixer/

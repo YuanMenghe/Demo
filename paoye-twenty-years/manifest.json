@@ -1,0 +1,9 @@
+{
+  "name": "炮爷：一场跨时二十多年的大戏",
+  "short_name": "炮爷",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3eee4",
+  "theme_color": "#f3eee4",
+  "lang": "zh-CN"
+}

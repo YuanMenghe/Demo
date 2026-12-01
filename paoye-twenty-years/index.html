@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="小燕子、黄有龙、蔡一凤、洗米华、佘智江和许宗衡，一场按原稿排好的长文。">
+  <meta name="theme-color" content="#f3eee4">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="炮爷">
+  <meta property="og:title" content="炮爷：一场跨时二十多年的大戏">
+  <meta property="og:description" content="小燕子、黄有龙、赌场、政商大佬。正文按原稿排入。">
+  <title>炮爷：一场跨时二十多年的大戏</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238d3428'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%Fffaf3' font-family='Palatino,serif'%3E%E7%82%AE%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var slug = "paoye-twenty-years";
+      try {
+        var t = localStorage.getItem(slug + "-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var f = localStorage.getItem(slug + "-font");
+        if (f !== "sm" && f !== "md" && f !== "lg" && f !== "xl") f = "md";
+        document.documentElement.setAttribute("data-font", f);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#141210" : "#f3eee4");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f3eee4;
+      --card: #fffaf3;
+      --ink: #1d1914;
+      --muted: #5e564c;
+      --line: #e3d6c4;
+      --accent: #8d3428;
+      --accent-soft: #f6e3d8;
+      --on-accent: #fffaf6;
+      --mark: #f0d48a;
+      --warn: #8a4b12;
+      --good: #246247;
+      --shadow: 0 10px 28px rgb(70 42 24 / 0.08);
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "STSong", "PMingLiU", "Noto Serif SC", serif;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #141210;
+      --card: #221e1b;
+      --ink: #f4eee6;
+      --muted: #c2b5a6;
+      --line: #3c342c;
+      --accent: #e7a898;
+      --accent-soft: #3c2b26;
+      --on-accent: #2a1410;
+      --mark: #6d5424;
+      --warn: #e6c27a;
+      --good: #8dceb0;
+      --shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html[data-font="sm"] { font-size: 16px; }
+    html[data-font="md"] { font-size: 18px; }
+    html[data-font="lg"] { font-size: 20px; }
+    html[data-font="xl"] { font-size: 23px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+    [hidden] { display: none !important; }
+    a, button { touch-action: manipulation; }
+    button, input, textarea { font: inherit; color: inherit; }
+    input, textarea, select { font-size: max(1rem, 16px); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 80;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.6rem 0.9rem;
+      min-height: 44px;
+    }
+    .skip:focus { top: 0.75rem; }
+    .shell { min-height: 100vh; }
+    .sheet {
+      width: min(72em, 100%);
+      margin: 0 auto;
+      padding: 0.85rem 1.1rem calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 0.4rem;
+    }
+    .eyebrow { margin: 0; color: var(--accent); letter-spacing: 0.12em; font-size: 0.78rem; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.28; }
+    h1 { margin: 0; font-size: 2rem; }
+    .sub { margin: 0.25rem 0 0; color: var(--muted); max-width: 28em; }
+    .fine { color: var(--muted); font-size: 0.92rem; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .count { margin: 0; color: var(--muted); }
+    .flag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.7rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    button {
+      min-height: 44px;
+      min-width: 44px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .panel {
+      margin: 0.4rem 0 0.8rem;
+      padding: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .panel p { margin: 0.2rem 0 0.45rem; }
+    .panel [role="group"] { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
+    .panel button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .searchrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .searchrow label { color: var(--muted); }
+    .searchrow input {
+      flex: 1 1 12rem;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 0.35rem 0.6rem;
+    }
+    #hit-count { color: var(--muted); min-width: 4.5rem; }
+    .chapstrip {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
+    }
+    .chapstrip a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .chapstrip a[aria-current="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    #toc {
+      background: var(--card);
+      color: var(--ink);
+    }
+    #toc a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.2rem 0.45rem;
+      border-radius: 2px;
+    }
+    #toc a.sec { padding-left: 1rem; color: var(--muted); }
+    #toc a.ch { font-family: var(--serif); margin-top: 0.35rem; }
+    #toc a[aria-current="true"] { background: var(--accent-soft); color: var(--accent); }
+    #toc a.is-read { text-decoration: line-through; }
+    .toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-bottom: 0.25rem;
+    }
+    #toc {
+      position: fixed;
+      z-index: 40;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(22rem, 88vw);
+      overflow: auto;
+      transform: translateX(-105%);
+      padding: 0.8rem 0.7rem calc(1rem + env(safe-area-inset-bottom));
+      border-right: 1px solid var(--line);
+    }
+    #toc.is-open { transform: none; }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      border: 0;
+      background: rgb(0 0 0 / 0.45);
+      color: transparent;
+    }
+    .only-narrow { display: inline-flex; }
+    h2 { font-size: 1.55rem; margin: 2.1rem 0 0.35rem; }
+    h3 { font-size: 1.18rem; margin: 1.15rem 0 0.35rem; }
+    section[id], h2[id] { scroll-margin-top: 0.75rem; }
+    .prose p { margin: 0.9em 0; }
+    .prose a { color: var(--accent); }
+    .prose a[target="_blank"]::after { content: " ↗"; font-size: 0.85em; }
+    .num { font-variant-numeric: tabular-nums; }
+    mark, .find-hit { background: var(--mark); color: var(--ink); padding: 0 0.12em; }
+    .find-hit.is-on { outline: 2px solid var(--accent); outline-offset: 1px; }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.15rem 0 0.15rem 0.9rem;
+      border-left: 3px solid var(--accent);
+    }
+    blockquote p { margin: 0.55em 0; }
+    .steps { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+    .steps li { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+    .steps a { font-weight: 700; }
+    .shot { margin: 1rem 0; }
+    .shot-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; min-height: 44px; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .copy { margin-left: 0.35rem; vertical-align: middle; }
+    .local {
+      margin-top: 1.2rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--line);
+      display: grid;
+      gap: 0.45rem;
+    }
+    section.is-local .local { border-top-color: var(--accent); }
+    .local-tag { color: var(--accent); font-size: 0.85rem; }
+    .check { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; }
+    .check input { width: 1.15rem; height: 1.15rem; }
+    section.is-read h3 { color: var(--muted); text-decoration: line-through; }
+    .check input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .note { display: grid; gap: 0.3rem; color: var(--muted); }
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 0.55rem 0.65rem;
+      resize: vertical;
+    }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 1rem 0 0;
+    }
+    .pager a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+    }
+    .dock {
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.35rem 0.45rem calc(0.35rem + env(safe-area-inset-bottom));
+      background: var(--card);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    #light {
+      max-width: min(96vw, 1100px);
+      width: auto;
+      border: 0;
+      padding: 0;
+      background: transparent;
+    }
+    #light::backdrop { background: rgb(0 0 0 / 0.78); }
+    #light img { display: block; max-width: 96vw; max-height: 86vh; margin: 0 auto; }
+    #light-close {
+      position: absolute;
+      top: 0.4rem;
+      right: 0.4rem;
+      background: var(--card);
+      color: var(--ink);
+    }
+    @media (max-width: 899px) {
+      .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+      .searchrow { display: none; }
+      .searchrow.is-open { display: flex; }
+      section[id], h2[id] { scroll-margin-top: 4.6rem; }
+    }
+    @media (min-width: 900px) {
+      .shell { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; }
+      #toc {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: auto;
+        transform: none;
+        z-index: 1;
+      }
+      .sheet { padding: 1.4rem 2rem 3rem; }
+      .chapstrip, .only-narrow, .dock, .backdrop { display: none !important; }
+      .searchrow { display: flex !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      .dock, .backdrop, .top-actions, .searchrow, .chapstrip, .local, .pager, .skip, .copy, #display { display: none !important; }
+      #toc { position: static; height: auto; transform: none; width: auto; overflow: visible; }
+      .shell { display: block; }
+      .sheet { width: auto; padding: 0; }
+      .shot-btn { cursor: auto; }
+      a { color: inherit; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <button type="button" id="backdrop" class="backdrop" hidden>关闭目录</button>
+  <div class="shell">
+    <nav id="toc" aria-label="目录"></nav>
+    <div class="column">
+      <div class="sheet">
+        <header class="top">
+          <div class="topbar">
+            <div>
+              <p class="eyebrow">阅读</p>
+              <h1>炮爷</h1>
+              <p class="sub">小燕子、黄有龙、赌场、政商大佬，一场跨时二十多年的大戏</p>
+            </div>
+            <div class="top-actions">
+              <p id="left-count" class="count" aria-live="polite"></p>
+              <span id="local-flag" class="flag" hidden>本机</span>
+              <button type="button" id="btn-display" aria-expanded="false" aria-controls="display">显示</button>
+              <button type="button" id="btn-find" class="only-narrow">查找</button>
+              <button type="button" id="btn-toc" class="only-narrow">目录</button>
+            </div>
+          </div>
+          <div id="display" class="panel" hidden>
+            <p>主题</p>
+            <div role="group" aria-label="主题">
+              <button type="button" data-theme-btn="light" aria-pressed="false">浅色</button>
+              <button type="button" data-theme-btn="dark" aria-pressed="false">深色</button>
+              <button type="button" data-theme-btn="system" aria-pressed="false">跟随系统</button>
+            </div>
+            <p>字号</p>
+            <div role="group" aria-label="字号">
+              <button type="button" data-font-btn="sm" aria-pressed="false">小</button>
+              <button type="button" data-font-btn="md" aria-pressed="true">标准</button>
+              <button type="button" data-font-btn="lg" aria-pressed="false">大</button>
+              <button type="button" data-font-btn="xl" aria-pressed="false">特大</button>
+            </div>
+            <button type="button" id="clear-local">清除本机修改</button>
+            <p class="fine">勾选和备注只在这台设备的这个浏览器里。</p>
+          </div>
+          <div id="searchrow" class="searchrow">
+            <label for="q">在正文中查找</label>
+            <input id="q" type="search" enterkeyhint="search" autocomplete="off">
+            <button type="button" id="next-hit">下一处</button>
+            <span id="hit-count" aria-live="polite"></span>
+          </div>
+          <div id="chapstrip" class="chapstrip" aria-label="部分"></div>
+        </header>
+        <main id="content" tabindex="-1"></main>
+      </div>
+    </div>
+  </div>
+  <nav class="dock" aria-label="阅读">
+    <button type="button" id="dock-toc" aria-expanded="false">目录</button>
+    <button type="button" id="dock-find" aria-expanded="false">查找</button>
+    <button type="button" id="dock-prev">上一节</button>
+    <button type="button" id="dock-next">下一节</button>
+  </nav>
+  <dialog id="light">
+    <button type="button" id="light-close">关闭</button>
+    <img alt="">
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

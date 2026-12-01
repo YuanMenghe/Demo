@@ -69,8 +69,9 @@
 | `ex-partner-fugitive` | **未列入 Hub**（按站主要求不公开导航，仅直链：`/Demo/ex-partner-fugitive/`，密码保护） |
 | `ex-partner-london` | **未列入 Hub**（第二部，仅直链：`/Demo/ex-partner-london/`，密码保护） |
 | `madrid-esmo-2026` | **未列入 Hub**（行程随身页，仅直链：`/Demo/madrid-esmo-2026/`） |
+| `paoye-twenty-years` | **未列入 Hub**（长文阅读页，仅直链：`/Demo/paoye-twenty-years/`） |
 
-> `ex-partner-fugitive`、`ex-partner-london` 与 `madrid-esmo-2026` 有意不加入 Hub：只做静态拷贝，**不**追加导航卡片。
+> `ex-partner-fugitive`、`ex-partner-london`、`madrid-esmo-2026` 与 `paoye-twenty-years` 有意不加入 Hub：只做静态拷贝，**不**追加导航卡片。
 > 维护方式见各自目录下的 `README.md`。
 
 ## 相关文件
