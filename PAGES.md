@@ -66,6 +66,7 @@
 | `medical-expert-collaboration-platform` | 医学专家协作平台 |
 | `noah-ai-cvrm-demo` | **病例问答**（静态 HTML，合规交互示意） |
 | `feishu-md-fixer` | **飞书 Markdown 清洗**（NOAH Markdown 助手） |
+| `beone-sonrotoclax-rampup` | **BeOne · 百悦达® 患者爬坡助手**（索托克拉片 4 周爬坡与病例清单小程序） |
 | `ex-partner-fugitive` | **未列入 Hub**（按站主要求不公开导航，仅直链：`/Demo/ex-partner-fugitive/`，密码保护） |
 | `ex-partner-london` | **未列入 Hub**（第二部，仅直链：`/Demo/ex-partner-london/`，密码保护） |
 | `madrid-esmo-2026` | **未列入 Hub**（行程随身页，仅直链：`/Demo/madrid-esmo-2026/`） |

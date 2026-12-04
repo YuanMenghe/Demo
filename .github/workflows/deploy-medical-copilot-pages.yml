@@ -39,6 +39,7 @@ jobs:
             mdt-beone/package-lock.json
             medical-expert-collaboration-platform/package-lock.json
             feishu-md-fixer/package-lock.json
+            beone-sonrotoclax-rampup/package-lock.json
 
       - name: Install and build medical-copilot
         working-directory: medical-copilot
@@ -102,6 +103,14 @@ jobs:
           npm ci
           npm run build
 
+      - name: Install and build beone-sonrotoclax-rampup (BeOne 百悦达® 爬坡助手)
+        working-directory: beone-sonrotoclax-rampup
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/beone-sonrotoclax-rampup/
+        run: |
+          npm ci
+          npm run build
+
       - name: Verify build output
         run: |
           echo "=== Built index.html ==="
@@ -139,6 +148,7 @@ jobs:
           mkdir -p site/madrid-esmo-2026
           mkdir -p site/paoye-twenty-years
           mkdir -p site/feishu-md-fixer
+          mkdir -p site/beone-sonrotoclax-rampup
 
           # medical-copilot (built React app)
           cp -r medical-copilot/dist/* site/medical-copilot/
@@ -198,6 +208,9 @@ jobs:
 
           # feishu-md-fixer / NOAH Markdown 助手（Vite，base 为相对路径）
           cp -r feishu-md-fixer/dist/* site/feishu-md-fixer/
+
+          # beone-sonrotoclax-rampup / BeOne 百悦达® 患者爬坡助手（Vite）
+          cp -r beone-sonrotoclax-rampup/dist/* site/beone-sonrotoclax-rampup/
 
           # Root: innocuous 404 (no project links)
           cat > site/index.html << 'ROOT404'
@@ -396,6 +409,10 @@ jobs:
                 <a class="card" href="/${REPO_NAME}/feishu-md-fixer/">
                   <span class="card-title">飞书 Markdown 清洗</span>
                   <span class="card-desc">粘贴前清洗标题、序号、表格和代码，再复制到飞书</span>
+                </a>
+                <a class="card" href="/${REPO_NAME}/beone-sonrotoclax-rampup/">
+                  <span class="card-title">BeOne · 百悦达® 患者爬坡助手</span>
+                  <span class="card-desc">索托克拉片 4 周 8 档爬坡执行、患者病例配置清单与 TLS 防呆小程序示意</span>
                 </a>
               </main>
               <footer>YuanMenghe / Demo · GitHub Pages</footer>
