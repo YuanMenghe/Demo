@@ -147,6 +147,7 @@ jobs:
           mkdir -p site/ex-partner-london
           mkdir -p site/madrid-esmo-2026
           mkdir -p site/paoye-twenty-years
+          mkdir -p site/shanghai-biz-202612
           mkdir -p site/feishu-md-fixer
           mkdir -p site/beone-sonrotoclax-rampup
 
@@ -205,6 +206,11 @@ jobs:
           # 不加入 Hub 导航，只通过直链访问。README 不发布。
           cp -r paoye-twenty-years/* site/paoye-twenty-years/
           rm -f site/paoye-twenty-years/README.md
+
+          # shanghai-biz-202612 / 上海公差行程随身页（静态页，密码门）
+          # 不加入 Hub 导航，只通过直链访问。README 不发布。
+          cp -r shanghai-biz-202612/* site/shanghai-biz-202612/
+          rm -f site/shanghai-biz-202612/README.md
 
           # feishu-md-fixer / NOAH Markdown 助手（Vite，base 为相对路径）
           cp -r feishu-md-fixer/dist/* site/feishu-md-fixer/
