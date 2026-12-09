@@ -1,5 +1,5 @@
-/* TripCheat Service Worker (b6579556) */
-const CACHE = "tripcheat-sw-b6579556";
+/* TripCheat Service Worker (2585b4cc) */
+const CACHE = "tripcheat-sw-2585b4cc";
 const ASSETS = ["./","./index.html","./manifest.json","./assets/style.css","./assets/app.js"];
 
 self.addEventListener('install', (e) => {
