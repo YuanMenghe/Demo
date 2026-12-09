@@ -386,32 +386,172 @@
     setInterval(paintClocks, 1000);
 
     var nextbar = document.getElementById('nextbar');
-    function paintNext() {
-      if (!nextbar) return;
+    var supportsPopover = typeof HTMLElement !== 'undefined' && Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
+    var wxPop = document.getElementById('weather-popover');
+    if (!wxPop) {
+      wxPop = el('div', { id: 'weather-popover', class: 'wx-popover' });
+      wxPop.setAttribute('popover', 'auto');
+      document.body.appendChild(wxPop);
+    }
+
+    function hideWxPop() {
+      if (supportsPopover) {
+        try { if (wxPop.matches(':popover-open')) wxPop.hidePopover(); } catch (e) {}
+      } else {
+        wxPop.classList.remove(':popover-open');
+      }
+    }
+
+    if (!supportsPopover) {
+      document.addEventListener('click', function (ev) {
+        if (!wxPop.classList.contains(':popover-open')) return;
+        if (wxPop.contains(ev.target)) return;
+        if (ev.target && ev.target.closest && ev.target.closest('[popovertarget="weather-popover"]')) return;
+        wxPop.classList.remove(':popover-open');
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') wxPop.classList.remove(':popover-open');
+      });
+    }
+
+    function fillWeatherPopover() {
+      var idx = refs.getSelectedDay ? refs.getSelectedDay() : 0;
+      var curDay = model.days[idx] || model.days[0];
+      wxPop.textContent = '';
+      if (!curDay || !curDay.weather || !curDay.weather.length) return;
+
+      wxPop.appendChild(el('div', { class: 'wxp-head' }, [
+        el('span', { class: 'wxp-title' }, fmtDateCN(curDay.date) + ' ' + weekday(curDay.date) + ' · 天气详情'),
+        el('button', { type: 'button', class: 'wxp-close', 'aria-label': '关闭天气详情', onclick: hideWxPop }, '×')
+      ]));
+
+      var list = el('div', { class: 'wxp-list' });
+      curDay.weather.forEach(function (w) {
+        var rainText = typeof w.rain === 'number' ? ('降水 ' + w.rain + '%') : '';
+        var rainCls = (typeof w.rain === 'number' && w.rain >= 20) ? 'wxp-rain is-wet' : 'wxp-rain';
+        list.appendChild(el('div', { class: 'wxp-item' }, [
+          el('div', { class: 'wxp-left' }, [
+            w.icon ? el('span', { class: 'wxp-icon', 'aria-hidden': 'true' }, w.icon) : null,
+            el('span', { class: 'wxp-city' }, w.city),
+            el('span', { class: 'wxp-sum' }, w.summary)
+          ]),
+          el('div', { class: 'wxp-right' }, [
+            el('b', { class: 'wxp-temp' }, w.min + '~' + w.max + '°C'),
+            rainText ? el('span', { class: rainCls }, rainText) : null
+          ])
+        ]));
+      });
+      wxPop.appendChild(list);
+
+      var wxDays = model.days.filter(function (d) { return d.weather && d.weather.length > 0; });
+      if (wxDays.length > 1) {
+        var allBox = el('div', { class: 'wxp-all' });
+        model.days.forEach(function (d, di) {
+          if (!d.weather || !d.weather.length) return;
+          var summaryStr = d.weather.map(function (w) {
+            return w.city + ' ' + (w.icon || '') + w.min + '~' + w.max + '°' +
+              (typeof w.rain === 'number' && w.rain >= 20 ? ' 雨' + w.rain + '%' : '');
+          }).join(' · ');
+          allBox.appendChild(el('button', {
+            type: 'button',
+            class: 'wxp-day',
+            'aria-current': di === idx ? 'true' : 'false',
+            onclick: function () {
+              refs.setView('itinerary');
+              refs.selectDay(di);
+            }
+          }, [
+            el('span', { class: 'wxp-day-dt' }, fmtDateCN(d.date).replace('月', '/').replace('日', '')),
+            el('span', { class: 'wxp-day-wx' }, summaryStr)
+          ]));
+        });
+        wxPop.appendChild(allBox);
+      }
+
+      if (model.meta.weatherNote) {
+        wxPop.appendChild(el('div', { class: 'wxp-note' }, model.meta.weatherNote));
+      }
+    }
+
+    var currentTargetEv = null;
+    var jumpBtn = null;
+    var wxBtn = null;
+    var todayBtn = null;
+
+    if (nextbar) {
       nextbar.textContent = '';
+      jumpBtn = el('button', { type: 'button', 'data-action': 'jump-next' });
+      jumpBtn.addEventListener('click', function () {
+        if (!currentTargetEv) return;
+        refs.setView('itinerary');
+        var day = currentTargetEv.dayIndex;
+        refs.selectDay(day);
+        var evId = currentTargetEv.id;
+        setTimeout(function () { scrollToEvent(evId); }, 30);
+      });
+      wxBtn = el('button', { type: 'button', class: 'wx-pill', popovertarget: 'weather-popover', hidden: true });
+      wxBtn.addEventListener('click', function (ev) {
+        fillWeatherPopover();
+        if (!supportsPopover) {
+          ev.stopPropagation();
+          wxPop.classList.toggle(':popover-open');
+        }
+      });
+      todayBtn = el('button', { type: 'button', class: 'back-today', 'data-action': 'jump-today' }, ['今天']);
+      todayBtn.addEventListener('click', function () { refs.setView('itinerary'); refs.selectDay(refs.todayIndex()); });
+      nextbar.appendChild(jumpBtn);
+      nextbar.appendChild(wxBtn);
+      nextbar.appendChild(todayBtn);
+    }
+
+    function paintWeather() {
+      if (!nextbar || !wxBtn) return;
+      var idx = refs.getSelectedDay ? refs.getSelectedDay() : 0;
+      var curDay = model.days[idx] || model.days[0];
+      var wx = curDay && curDay.weather ? curDay.weather : [];
+      if (!wx.length) {
+        wxBtn.hidden = true;
+        wxBtn.textContent = '';
+        hideWxPop();
+        return;
+      }
+      wxBtn.hidden = false;
+      if (wx.length === 1) {
+        var w = wx[0];
+        wxBtn.textContent = (w.icon ? w.icon + ' ' : '') + w.city + ' ' + w.min + '~' + w.max + '°';
+      } else {
+        wxBtn.textContent = wx.map(function (w) { return w.city + w.min + '~' + w.max + '°'; }).join(' · ');
+      }
+      wxBtn.setAttribute('aria-label', '查看 ' + fmtDateCN(curDay.date) + ' 天气详情');
+      fillWeatherPopover();
+    }
+
+    function paintNext() {
+      if (!nextbar || !jumpBtn) return;
       updateNow();
       var info = nextInfo(model);
       if (info.kind === 'empty') { nextbar.hidden = true; return; }
+      nextbar.hidden = false;
       var ev = info.ev;
+      currentTargetEv = ev;
+      var idx = refs.getSelectedDay ? refs.getSelectedDay() : 0;
+      var curDay = model.days[idx] || model.days[0];
+      var hasWx = !!(curDay && curDay.weather && curDay.weather.length);
       var label;
       if (info.kind === 'current') label = el('span', null, ['进行中：', el('b', null, ev.short), ' ', el('span', { class: 'when' }, '至 ' + (ev.end ? fmtInTz(ev.end, ev.tz) : ''))]);
-      else if (info.kind === 'next') label = el('span', null, ['接下来：', el('b', null, ev.short), ' ', el('span', { class: 'when' }, relTime(ev.start) + ' · ' + (sameLocalDay(ev.start, ev.tz) ? fmtInTz(ev.start, ev.tz) : fmtInTz(ev.start, ev.tz, true)))]);
-      else label = el('span', null, ['已完成全部日程']);
-      var btn = el('button', { type: 'button', 'data-action': 'jump-next' }, [label]);
-      btn.addEventListener('click', function () {
-        refs.setView('itinerary');
-        var day = ev.dayIndex;
-        refs.selectDay(day);
-        setTimeout(function () { scrollToEvent(ev.id); }, 30);
-      });
-      nextbar.appendChild(btn);
-      var todayBtn = el('button', { type: 'button', class: 'back-today', 'data-action': 'jump-today' }, ['今天']);
-      todayBtn.addEventListener('click', function () { refs.setView('itinerary'); refs.selectDay(refs.todayIndex()); });
-      nextbar.appendChild(todayBtn);
+      else if (info.kind === 'next') {
+        var whenText = hasWx
+          ? (sameLocalDay(ev.start, ev.tz) ? fmtInTz(ev.start, ev.tz) : fmtInTz(ev.start, ev.tz, true))
+          : (relTime(ev.start) + ' · ' + (sameLocalDay(ev.start, ev.tz) ? fmtInTz(ev.start, ev.tz) : fmtInTz(ev.start, ev.tz, true)));
+        label = el('span', null, ['接下来：', el('b', null, ev.short), ' ', el('span', { class: 'when' }, whenText)]);
+      } else label = el('span', null, ['已完成全部日程']);
+      jumpBtn.textContent = '';
+      jumpBtn.appendChild(label);
     }
+    paintWeather();
     paintNext();
     setInterval(paintNext, 20000);
-    return { paintNext: paintNext };
+    return { paintNext: paintNext, paintWeather: paintWeather };
   }
 
   function scrollToEvent(id) {
@@ -461,6 +601,7 @@
       else if (state.day != null && model.days[state.day]) target = '#d=' + model.days[state.day].date;
       if (target && location.hash !== target) history.replaceState(null, '', target);
     }
+    var topCtrl = null;
     function selectDay(i) {
       if (i < 0 || i >= model.days.length) return;
       state.ticket = null;
@@ -469,6 +610,10 @@
       syncHash();
       if (state.view === 'itinerary') renderItinerary();
       paintDaybar();
+      if (topCtrl) {
+        topCtrl.paintWeather();
+        topCtrl.paintNext();
+      }
     }
     function setView(v) {
       state.ticket = null;
@@ -494,8 +639,14 @@
         );
       }
     }
-    var refs = { setView: setView, selectDay: selectDay, todayIndex: todayIndex };
-    renderTop(model, refs);
+    state.day = store.get('day', null);
+    if (state.day == null || state.day < 0 || state.day >= model.days.length) state.day = todayIndex();
+    var refs = {
+      setView: setView,
+      selectDay: selectDay,
+      todayIndex: todayIndex,
+      getSelectedDay: function () { return state.day == null ? todayIndex() : state.day; }
+    };
 
     // Tab 栏
     function paintTabs() {
@@ -541,11 +692,20 @@
       var bar = document.getElementById('daybar');
       if (!bar) return;
       bar.textContent = '';
+      bar.classList.toggle('is-grid', model.days.length > 0 && model.days.length <= 4);
       model.days.forEach(function (d, i) {
-        var b = el('button', { type: 'button', 'aria-current': String(state.day === i) }, [
-          el('b', null, fmtDateCN(d.date).replace('月', '/').replace('日', '')),
-          weekday(d.date)
-        ]);
+        var kids = [
+          el('span', { class: 'day-head' }, [
+            el('b', null, fmtDateCN(d.date).replace('月', '/').replace('日', '')),
+            el('span', { class: 'day-wk' }, weekday(d.date))
+          ])
+        ];
+        if (d.weather && d.weather.length) {
+          kids.push(el('span', { class: 'day-wx' }, d.weather.map(function (w) {
+            return el('span', { class: 'day-wx-row' }, w.city + ' ' + w.min + '~' + w.max + '°');
+          })));
+        }
+        var b = el('button', { type: 'button', 'aria-current': String(state.day === i) }, kids);
         if (d.date === todayISO(d.tz)) b.classList.add('has-today');
         b.addEventListener('click', function () { selectDay(i); });
         bar.appendChild(b);
@@ -655,54 +815,6 @@
       node.appendChild(time); node.appendChild(dot); node.appendChild(card);
       return node;
     }
-    function renderWeatherOverview() {
-      var hasWeather = model.days.some(function (d) { return d.weather && d.weather.length > 0; });
-      if (!hasWeather) return null;
-      var head = el('div', { class: 'wo-head' }, [
-        el('span', { class: 'wo-title' }, '天气总览'),
-        model.meta.weatherNote ? el('span', { class: 'wo-note' }, model.meta.weatherNote) : null
-      ]);
-      var grid = el('div', { class: 'wo-grid' });
-      model.days.forEach(function (d, i) {
-        var btn = el('button', {
-          type: 'button',
-          class: 'wo-day',
-          'aria-current': state.day === i ? 'true' : 'false',
-          onclick: function () { selectDay(i); }
-        });
-        btn.appendChild(el('div', { class: 'wo-date' }, fmtDateCN(d.date).replace('月', '/').replace('日', '') + ' ' + weekday(d.date)));
-        (d.weather || []).forEach(function (w) {
-          var rowKids = [
-            el('span', { class: 'wo-city' }, w.city),
-            el('span', { class: 'wo-val' }, (w.icon ? w.icon + ' ' : '') + w.min + '~' + w.max + '°')
-          ];
-          if (typeof w.rain === 'number' && w.rain >= 20) {
-            rowKids.push(el('span', { class: 'wo-rain' }, '雨' + w.rain + '%'));
-          }
-          btn.appendChild(el('div', { class: 'wo-row' }, rowKids));
-        });
-        grid.appendChild(btn);
-      });
-      return el('section', { class: 'weather-overview', 'aria-label': '行程天气总览' }, [head, grid]);
-    }
-    function renderDayWeather(d) {
-      if (!d.weather || !d.weather.length) return null;
-      var wrap = el('div', { class: 'day-weather ' + (d.weather.length === 1 ? 'is-single' : 'is-multi') });
-      d.weather.forEach(function (w) {
-        var left = el('div', { class: 'dw-left' }, [
-          w.icon ? el('span', { class: 'dw-icon', 'aria-hidden': 'true' }, w.icon) : null,
-          el('span', { class: 'dw-city' }, w.city),
-          el('span', { class: 'dw-sum' }, w.summary)
-        ]);
-        var rightKids = [el('b', { class: 'dw-temp' }, w.min + '~' + w.max + '°C')];
-        if (typeof w.rain === 'number' && w.rain >= 20) {
-          rightKids.push(el('span', { class: 'dw-rain' }, '降水 ' + w.rain + '%'));
-        }
-        var right = el('div', { class: 'dw-right' }, rightKids);
-        wrap.appendChild(el('div', { class: 'dw-card' }, [left, right]));
-      });
-      return wrap;
-    }
     function renderItinerary() {
       var main = document.getElementById('main');
       main.textContent = '';
@@ -711,8 +823,6 @@
       if (state.day >= model.days.length) state.day = model.days.length - 1;
       main.appendChild(el('div', { class: 'daybar', id: 'daybar', role: 'tablist', 'aria-label': '选择日期' }));
       paintDaybar();
-      var wo = renderWeatherOverview();
-      if (wo) main.appendChild(wo);
       var d = model.days[state.day];
       var info = nextInfo(model);
       var lastEv = model.allEvents[model.allEvents.length - 1];
@@ -725,8 +835,6 @@
         el('span', { class: 'meta' }, fmtDateCN(d.date) + ' · ' + weekday(d.date) + ' · ' + (d.destination.label || tzLabel(d.tz)))
       ]);
       main.appendChild(head);
-      var dw = renderDayWeather(d);
-      if (dw) main.appendChild(dw);
       if (d.note) main.appendChild(el('div', { class: 'day-note' }, [el('p', null, d.note)]));
       var ul = el('ul', { class: 'timeline' });
       d.events.forEach(function (ev) { ul.appendChild(eventNode(ev, info)); });
@@ -917,6 +1025,10 @@
       state.ticket = null;
       look.resetLook();
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (topCtrl) {
+        topCtrl.paintWeather();
+        topCtrl.paintNext();
+      }
       paintTabs();
       renderView();
       toast('已清除本机记录');
@@ -1000,6 +1112,10 @@
             state.view = 'itinerary';
             state.day = i;
             store.set('day', i);
+            if (topCtrl) {
+              topCtrl.paintWeather();
+              topCtrl.paintNext();
+            }
             if (renderNow) { paintTabs(); renderView(); }
             return;
           }
@@ -1020,9 +1136,8 @@
     window.addEventListener('hashchange', function () { applyHash(true); });
 
     // 启动
-    state.day = store.get('day', null);
-    if (state.day == null || state.day < 0 || state.day >= model.days.length) state.day = todayIndex();
     applyHash(false);
+    topCtrl = renderTop(model, refs);
     paintTabs();
     renderView();
     window.addEventListener('scroll', function () { /* noop，占位保证移动端滚动稳定 */ }, { passive: true });
