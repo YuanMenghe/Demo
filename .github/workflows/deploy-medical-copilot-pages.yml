@@ -148,6 +148,7 @@ jobs:
           mkdir -p site/madrid-esmo-2026
           mkdir -p site/paoye-twenty-years
           mkdir -p site/shanghai-biz-202612
+          mkdir -p site/deqing-annual-202612
           mkdir -p site/feishu-md-fixer
           mkdir -p site/beone-sonrotoclax-rampup
 
@@ -211,6 +212,11 @@ jobs:
           # 不加入 Hub 导航，只通过直链访问。README 不发布。
           cp -r shanghai-biz-202612/* site/shanghai-biz-202612/
           rm -f site/shanghai-biz-202612/README.md
+
+          # deqing-annual-202612 / 德清团建年会行程随身页（双口令 AES-256-GCM 静态加密页）
+          # 不加入 Hub 导航，只通过直链访问。README 不发布。
+          cp -r deqing-annual-202612/* site/deqing-annual-202612/
+          rm -f site/deqing-annual-202612/README.md
 
           # feishu-md-fixer / NOAH Markdown 助手（Vite，base 为相对路径）
           cp -r feishu-md-fixer/dist/* site/feishu-md-fixer/
