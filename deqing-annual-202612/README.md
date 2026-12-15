@@ -1,6 +1,6 @@
 # 德清团建年会行程随身页（2026/12）
 
-由 `trip-cheat-sheet` 生成的单文件 AES-256-GCM 双口令静态加密页，已启用 `noindex, nofollow`，仅通过直链 + 口令访问，不加入 Demo Hub 导航。
+由 `trip-cheat-sheet` 生成的单文件 AES-256-GCM 多口令静态加密页，已启用 `noindex, nofollow`，仅通过直链 + 口令访问，不加入 Demo Hub 导航。
 
 - 直链：`https://yuanmenghe.github.io/Demo/deqing-annual-202612/`
 - 产物说明：仅 `index.html` 会随工作流发布到 GitHub Pages；本 `README.md` 仅留仓库内维护使用，工作流组装站点时会移除，不会发布上线。
