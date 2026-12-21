@@ -9,8 +9,25 @@
 #lens .spot{background:transparent;color:transparent}
 
 
+html{scroll-padding-top:84px!important}
+header{background:#faf8f1!important}
+#reader,#ages,.sceneBlock,article{scroll-margin-top:84px!important}
 #backTrip{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #9ab0a5;border-radius:6px;font:600 13px/1.3 "Microsoft YaHei",sans-serif;color:var(--jade);background:#eef3f0;text-decoration:none;white-space:nowrap;flex-shrink:0}
 #backTrip:hover{background:#dce7e1}
+.tip-line{margin:10px 0 12px;padding:9px 12px;border-left:3px solid var(--tea);background:#f3ede0;border-radius:0 6px 6px 0;font-size:15px;line-height:1.65}
+#museumTools{margin:10px 0 14px;padding:10px 14px;background:#edf1e7;border:1px solid #cdd6c5;border-left:3px solid var(--jade);border-radius:8px}
+#museumTools>summary{font-size:14px;font-weight:600;color:var(--jade);cursor:pointer;line-height:1.5}
+#museumTools[open]>summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #d5dccf}
+#museumTools .tools,#museumTools .tabs{margin:10px 0}
+#museumTools #budget{font-size:14px;margin:6px 0 10px;color:#3d534b}
+#museumTools details{margin:10px 0 2px;background:#f8f6ee;padding:10px 12px;border-radius:6px}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#faf8f1;border-top:1px solid var(--line);box-shadow:0 -4px 18px #183a3518}
+#dock[hidden]{display:none}
+#dock button{flex:1;min-height:38px;padding:5px 4px;border:1px solid #b5c3b6;border-radius:8px;background:#fffdf6;color:var(--ink);font:600 13px/1.2 "Microsoft YaHei",sans-serif;white-space:nowrap}
+#dock button.primary{background:var(--jade);color:#fff;border-color:transparent}
+#dock button[aria-pressed="true"]{background:#dcece3;color:var(--jade);border-color:#749e88}
+#dock button:disabled{opacity:.38}
+footer{padding-bottom:110px!important}
 @media(max-width:920px){
   nav{gap:8px}
   #backTrip{font-size:12px;padding:2px 7px;margin-right:4px;vertical-align:1px}
@@ -19,11 +36,23 @@
   #epoch{right:68px!important;font-size:13px!important;top:8px!important}
   #contents{font-size:13px!important;top:8px!important}
 }
+@media(max-width:800px){
+  #museum{padding-top:26px!important}
+  #museum>h2{font-size:21px!important;line-height:1.3!important;margin:.25em 0!important}
+  #museum>p{font-size:14px!important;line-height:1.55!important;margin:.3em 0 .6em!important}
+  #museumTools{margin:8px 0 10px!important;padding:8px 11px!important}
+  #museumTools>summary{font-size:13px!important}
+  #reader #pieces{gap:4px 10px!important;padding-bottom:8px!important}
+  #reader .station{padding-top:10px!important}
+  #reader .station h3{font-size:20px!important;margin:.2em 0!important}
+  #reader #voice,#reader #fieldActions{margin:6px 0!important}
+}
 @media(max-width:370px){
   #backTrip{font-size:11px;padding:2px 5px}
   .brand{font-size:15px!important;letter-spacing:0!important}
   #findSpot{right:114px!important;font-size:12px!important}
   #epoch{right:60px!important;font-size:12px!important}
+  #dock button{font-size:12px;padding:5px 2px}
 }
 
 </style><meta name="robots" content="noindex, nofollow"></head><body>
@@ -106,11 +135,11 @@
 <section class="station" hidden><div class="kicker">09 / 16　嵌玉漆器　·　<time data-min="6,5"></time></div><h3>为什么旧展签叫杯，后来有人复原成壶？</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="04-lacquer-cup.jpg"><figcaption>展厅中的杯形复制品</figcaption></figure><figure><img data-file="plate3.jpg"><figcaption>漆器图版对照</figcaption></figure></div><div><b>先看实物</b><p>先找最大的白色玉粒，沿周围的小玉粒绕一圈。再看口沿，想象木头消失后，哪些部分还能留下原来的相对位置。</p><b>再想一层</b><p>反山这件漆器出土时，木胎已经腐朽，漆皮和玉粒还在。考古人员把周围的土一起提取，保住了这些碎片的位置。后来研究者根据器形和纹样重新拼合，提出宽把、带流的壶形复原。流就是倒水的嘴。</p></div></div><details><summary>如果把玉粒洗干净、装进一只盒子，会损失什么？</summary><p>材料都保住了，可哪颗在口沿、哪颗围成旋纹、哪一片可能连接把手，这些信息就丢了。再回看上一站，墓中玉器的位置和玉粒的位置同样珍贵。</p></details></section>
 <section class="station" hidden><div class="kicker">10 / 16　玉琮与玉璧　·　<time data-min="7,5"></time></div><h3>同样要钻孔，为什么一个看边，一个看角？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="10-jade-cong.jpg"><figcaption>玉琮</figcaption></figure><figure><img data-file="09-jade-bi.jpg"><figcaption>玉璧</figcaption></figure></div><div><b>先看实物</b><p>隔着玻璃左右各走一步。先让琮的一面朝向自己，再让一条竖棱对准鼻尖。最后看璧的中心孔与外缘是否同心。</p><b>再想一层</b><p>看琮时，竖棱可以充当面纹的中轴。左右两个平面上的线条合到一起，面孔才显出来。璧则要沿整圈薄薄的外缘看厚薄变化，想象把一大片硬玉磨平时，怎样避免局部磨穿。</p></div></div><details><summary>一件大琮和十件小璧，哪一种更贵重？</summary><p>先把尺子放下，去找它们在墓中的位置、数量、附近还有什么。礼仪器物的分量还取决于谁能使用、在什么场合使用。下一站有一件钺，形状和普通工具很接近，区别恰好藏在装配里。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="10-jade-cong.jpg"><figcaption>玉琮</figcaption></figure><figure><img data-file="09-jade-bi.jpg"><figcaption>玉璧</figcaption></figure></div><div><b>先看实物</b><p>隔着玻璃左右各走一步。先让琮的一面朝向自己，再让一条竖棱对准鼻尖。最后看璧的中心孔与外缘是否同心。</p><p class="tip-line"><b>展柜实操：</b>鸟立高台玉璧原件细刻符纹在 12 点钟外缘，蹲低借顶灯侧光斜看；M12 玉琮王真品已回浙江省博，本馆现展复原件，三厅重点看其余反山/瑶山真品玉琮。</p><b>再想一层</b><p>看琮时，竖棱可以充当面纹的中轴。左右两个平面上的线条合到一起，面孔才显出来。璧则要沿整圈薄薄的外缘看厚薄变化，想象把一大片硬玉磨平时，怎样避免局部磨穿。</p></div></div><details><summary>一件大琮和十件小璧，哪一种更贵重？</summary><p>先把尺子放下，去找它们在墓中的位置、数量、附近还有什么。礼仪器物的分量还取决于谁能使用、在什么场合使用。下一站有一件钺，形状和普通工具很接近，区别恰好藏在装配里。</p></details></section>
 <section class="station" hidden><div class="kicker">11 / 16　玉钺　·　<time data-min="6,5"></time></div><h3>想象把木柄从展柜里拿掉</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="11-jade-yue.jpg"><figcaption>装柄展示</figcaption></figure><figure><img data-file="king1.jpg"><figcaption>玉钺王局部</figcaption></figure></div><div><b>先看实物</b><p>沿长柄从顶端看到底端。找钺身的穿孔、宽刃和柄端配件。再凑近图版，找上方的神人兽面与鸟形纹。</p><b>再想一层</b><p>只剩玉质部分时，钺看起来像一块磨得很薄的斧头。恢复长柄后，握持位置、举起时的高度、别人从远处看见的轮廓，全变了。结合反山 M12 的同墓玉琮，就能理解它为什么常被解释为权力的标志。</p></div></div><details><summary>有一件钺就能认出一位领兵打仗的人吗？</summary><p>钺沿用了武器的形态，仪仗也能借这种形态表达威严。要研究实际战斗，还可以找刃部撞击痕、人体创伤和成组实战兵器。眼前最有力的线索是有谁能带着这样一整套器物下葬。</p></details></section>
 <section class="station" hidden><div class="kicker">12 / 16　神徽　·　<time data-min="8,6"></time></div><h3>找出两双眼睛、两只手和两只爪</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="museum0-9.png"><figcaption>反山纹样线图</figcaption></figure><figure><img data-file="museum0-10.jpg"><figcaption>玉琮王拓片</figcaption></figure></div><div><b>先看实物</b><p>先盯住大圆眼。向上移一点，找小脸和头顶的羽冠。再顺着双臂往下找手指，最后在兽面下方找爪。打开五色图层，再逐层关掉。</p><b>再想一层</b><p>线图把刻痕整理成容易辨认的轮廓。拓片能帮你观察线条密度。实物上，玉的色斑、弧面和反光又会把那些线藏起来。换三种图看同一处，你会明白为什么展柜旁常配一张放大图。</p><button class="act" data-go="jade#photo">在原器上练习开关五色 ↗</button></div></div><details><summary>如果只留下两圈眼睛，你还认得出它吗？</summary><p>对照反山 M17 的简化面纹，寻找眼、鼻和转角的相对位置。共同的图像传统可以容纳繁简差异。神人和神兽究竟在做什么，学者有不同解释，你可以先说清自己看到了哪些动作。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="museum0-9.png"><figcaption>反山纹样线图</figcaption></figure><figure><img data-file="museum0-10.jpg"><figcaption>玉琮王拓片</figcaption></figure></div><div><b>先看实物</b><p>先盯住大圆眼。向上移一点，找小脸和头顶的羽冠。再顺着双臂往下找手指，最后在兽面下方找爪。打开五色图层，再逐层关掉。可用手机 2–3 倍长焦拍微雕细线（勿开闪光灯）。</p><b>再想一层</b><p>线图把刻痕整理成容易辨认的轮廓。拓片能帮你观察线条密度。实物上，玉的色斑、弧面和反光又会把那些线藏起来。换三种图看同一处，你会明白为什么展柜旁常配一张放大图。</p><button class="act" data-go="jade#photo">在原器上练习开关五色 ↗</button></div></div><details><summary>如果只留下两圈眼睛，你还认得出它吗？</summary><p>对照反山 M17 的简化面纹，寻找眼、鼻和转角的相对位置。共同的图像传统可以容纳繁简差异。神人和神兽究竟在做什么，学者有不同解释，你可以先说清自己看到了哪些动作。</p></details></section>
 <section class="station" hidden><div class="kicker">13 / 16　玉料与钻芯　·　<time data-min="6,5"></time></div><h3>为什么废料值得单独占一个展柜？</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="cut.jpg"><figcaption>切割痕</figcaption></figure><figure><img data-file="core.png"><figcaption>钻芯</figcaption></figure><figure><img data-file="drill.png"><figcaption>钻孔痕迹</figcaption></figure></div><div><b>先看实物</b><p>依次找直线切痕、圆柱形钻芯、孔壁中部的台阶。把拇指和食指围成一圈，模拟一支管子在玉上转动。</p><b>再想一层</b><p>空心管配合磨料，磨去的是一圈窄槽。孔越深，中心留下的柱子越长。若从两面相向钻，行程缩短了，两头的轴线却要对准。接口稍有错位，孔内便可能留下一道台阶。</p><button class="act" data-go="map#regions">回地图找德清 ↗</button></div></div><details><summary>一座遗址发现很多玉器，怎样判断它是不是制玉作坊？</summary><p>成品可以运来。若同时发现大量边角料、切到一半的料坯、钻芯和失败品，还集中在同一片操作区，在当地加工的解释就更强。回想地图上德清的作坊，城里出现的精品背后还有远处的工匠。</p></details></section>
 <section class="station" hidden><div class="kicker">14 / 16　三叉形器与冠状器　·　<time data-min="7,5"></time></div><h3>给一位五千年前的人恢复头饰</h3>
@@ -573,5 +602,104 @@ show(el,'人物场景索引')}
 direct.append(listBtn);q('#pace').before(direct)
 rstyle.textContent+='.sceneThumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,45%),1fr));gap:14px;margin-bottom:26px}.sceneThumbs img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:5px}.sceneThumbs span{font-size:14px;display:block;margin:5px 0}.sceneBlock{scroll-margin-top:12px}.sceneBlock .sceneGrid img{min-height:100px}.sceneBlock .pairMode{margin-top:0}.sceneBlock .which{display:block}.sceneBlock .small{color:#f8d098}'
 
+
+
+;(()=>{
+  // 1) ← 行程 智能返回（从行程页跳转过来时优先 history.back() 保留原滚动位置）
+  function isFromTrip(){
+    try{
+      if(!document.referrer||history.length<=1)return false;
+      const u=new URL(document.referrer);
+      return u.origin===location.origin&&/\/deqing-annual-202612\/(?:index\.html)?$/.test(u.pathname);
+    }catch(e){return false;}
+  }
+  const backLinks=[q('#backTrip'),q('#menu a[href="../"]')].filter(Boolean);
+  backLinks.forEach(a=>a.addEventListener('click',e=>{if(isFromTrip()){e.preventDefault();history.back();}}));
+
+  // 2) #museum 手机首屏瘦身：将场景快捷条、节奏切换、预算、平面图折叠进 #museumTools
+  const museumSec=q('#museum'),reader=q('#reader'),paceEl=q('#pace'),budgetEl=q('#budget');
+  const directEl=paceEl?paceEl.previousElementSibling:null;
+  const planDetails=q('#museum > details');
+  let toolsSum=null,toolsBox=null;
+  if(museumSec&&reader&&paceEl){
+    toolsBox=document.createElement('details');
+    toolsBox.id='museumTools';
+    toolsSum=document.createElement('summary');
+    toolsSum.id='museumToolsSum';
+    toolsBox.append(toolsSum);
+    reader.before(toolsBox);
+    if(directEl&&directEl.classList.contains('tools'))toolsBox.append(directEl);
+    toolsBox.append(paceEl);
+    if(budgetEl)toolsBox.append(budgetEl);
+    if(planDetails)toolsBox.append(planDetails);
+    toolsBox.open=false;
+    toolsBox.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>{toolsBox.open=false;}));
+    function syncToolsSum(){
+      const fast=pace[1]&&pace[1].getAttribute('aria-pressed')==='true';
+      toolsSum.textContent=fast
+        ?'节奏：95 分钟紧凑（10:03–11:30） · 切节奏 / 平面图 / 全部场景'
+        :'节奏：120 分钟完整（10:05–11:55） · 切节奏 / 平面图 / 全部场景';
+    }
+    syncToolsSum();
+    pace.forEach(b=>b.addEventListener('click',()=>setTimeout(syncToolsSum,0)));
+    plans.forEach(b=>b.addEventListener('click',()=>setTimeout(syncToolsSum,0)));
+    if(directEl){
+      const allBtn=directEl.querySelector('button.act');
+      if(allBtn)allBtn.addEventListener('click',()=>{toolsBox.open=false;});
+    }
+    // 点击 "打开本厅逐件讲解" 时若折叠栏关着也正常跳转
+    const moTools=new MutationObserver(syncToolsSum);
+    pace.forEach(b=>moTools.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+  }
+
+  // 3) #dock 底部单手拇指快捷栏（浏览 #reader 时浮出，弹窗打开时隐藏）
+  const dock=document.createElement('div');
+  dock.id='dock';
+  dock.hidden=true;
+  dock.innerHTML='<button id="dkPrev" type="button">← 上站</button>'
+    +'<button id="dkFind" type="button">找展品</button>'
+    +'<button id="dkVoice" type="button">▷ 朗读</button>'
+    +'<button id="dkSeen" type="button">✓ 看过</button>'
+    +'<button id="dkNext" type="button" class="primary">下站 →</button>';
+  document.body.append(dock);
+  const dkPrev=q('#dkPrev'),dkFind=q('#dkFind'),dkVoice=q('#dkVoice'),dkSeen=q('#dkSeen'),dkNext=q('#dkNext');
+  dkPrev.onclick=()=>q('#prevPiece')?.click();
+  dkFind.onclick=()=>q('#findSpot')?.click();
+  dkVoice.onclick=()=>q('#listen')?.click();
+  dkSeen.onclick=()=>q('#seen')?.click();
+  dkNext.onclick=()=>q('#nextPiece')?.click();
+
+  function syncDock(){
+    const pv=q('#prevPiece'),sn=q('#seen'),ls=q('#listen'),nx=q('#nextPiece');
+    dkPrev.disabled=!!(pv&&pv.disabled);
+    const isSeen=!!(sn&&sn.getAttribute('aria-pressed')==='true');
+    dkSeen.textContent=isSeen?'✓ 已看':'✓ 看过';
+    dkSeen.setAttribute('aria-pressed',String(isSeen));
+    const lt=ls?ls.textContent:'';
+    dkVoice.textContent=lt.includes('暂停')?'⏸ 暂停':lt.includes('继续')?'▷ 继续':'▷ 朗读';
+    const nt=nx?nx.textContent:'';
+    dkNext.textContent=nt.includes('公园')?'去公园 →':'下站 →';
+    if(sn)dkSeen.setAttribute('aria-label',sn.textContent);
+  }
+  const obs=new MutationObserver(syncDock);
+  ['#prevPiece','#seen','#listen','#nextPiece'].forEach(sel=>{
+    const el=q(sel);
+    if(el)obs.observe(el,{attributes:true,attributeFilter:['disabled','aria-pressed'],childList:true,characterData:true,subtree:true});
+  });
+  syncDock();
+
+  let readerInView=false;
+  function paintDock(){dock.hidden=!(readerInView&&!modal.open);}
+  if(reader&&'IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      readerInView=entries.some(en=>en.isIntersecting);
+      paintDock();
+    },{threshold:0.01,rootMargin:'-72px 0px -60px 0px'}).observe(reader);
+  }else{
+    const chk=()=>{if(!reader)return;const r=reader.getBoundingClientRect();readerInView=r.top<innerHeight-60&&r.bottom>72;paintDock();};
+    window.addEventListener('scroll',chk,{passive:true});chk();
+  }
+  new MutationObserver(paintDock).observe(modal,{attributes:true,attributeFilter:['open']});
+})();
 
 </script></body></html>

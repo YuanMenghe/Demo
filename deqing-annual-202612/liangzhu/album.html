@@ -109,7 +109,7 @@ function render(k){
 i=k;let [tag,title,lead,a,b,q,ans]=cards[i]
 if(i===0)lead='先看第一张图的三角孔与圆孔。想象把水从壶口倒进去，再看第二张图的剖面。'
 Array.from(nav.children).forEach((n,j)=>n.setAttribute('aria-pressed',i===j))
-article.innerHTML='<h2>'+title+'</h2><p>'+lead+'</p><div class="grid" '+(b?'':'style="display:block"')+'>'+[a,b].filter(Boolean).map(([u,t,h])=>'<figure><img src="'+u+'" alt="'+t+'"><figcaption><a href="'+h+'" target="_blank">'+t+' ↗</a></figcaption></figure>').join('')+'</div><details><summary>'+q+'</summary>'+ans+'</details>'
+article.innerHTML='<h2>'+title+'</h2><p>'+lead+'</p><div class="grid" '+(b?'':'style="display:block"')+'>'+[a,b].filter(Boolean).map(([u,t,h])=>'<figure><img src="'+u+'" alt="'+t+'"><figcaption>'+(h?'<a href="'+h+'" target="_blank">'+t+' ↗</a>':t)+'</figcaption></figure>').join('')+'</div><details><summary>'+q+'</summary>'+ans+'</details>'
 if(cards[i]===mask)article.querySelector('.grid').insertAdjacentHTML('beforebegin','<p><a href="#mask">打开五色图层，逐个辨认神徽部位</a></p>')
 if(cards[i]===work)article.insertAdjacentHTML('beforeend','<figure><img src="assets/cut.jpg" alt="带片切割痕玉料"><figcaption><a href="'+cut[2]+'">良渚博物院 · 带片切割痕玉料</a>　沿左高右低的长直线看，片锯切过的地方留下了高低台阶。</figcaption></figure>')
 article.querySelectorAll('img').forEach(im=>{im.onclick=()=>{d.querySelector('img').src=im.src;d.showModal()};im.onerror=()=>im.replaceWith('图片暂未载入，可点图注看原文。')})
@@ -119,6 +119,13 @@ next.onclick=()=>{render((i+1)%cards.length);nav.scrollIntoView()};d.onclick=()=
 document.querySelectorAll('#plates img').forEach((el,k)=>el.onclick=()=>{d.querySelector('img').src=k===1?'assets/plate5.jpg':el.src;d.showModal()})
 </script><script>(function(){
 const pageMap={"良渚卫星图.html":"map.html","良渚神徽.html":"jade.html","良渚看图课.html":"album.html","良渚三小时.html":"guide.html","map.html":"map.html","jade.html":"jade.html","album.html":"album.html","guide.html":"guide.html"};
+function isFromTrip(){
+  try{
+    if(!document.referrer||history.length<=1)return false;
+    const u=new URL(document.referrer);
+    return u.origin===location.origin&&/\/deqing-annual-202612\/(?:index\.html)?$/.test(u.pathname);
+  }catch(e){return false;}
+}
 if(self!==top){
   document.addEventListener("click",function(e){
     const a=e.target.closest&&e.target.closest("a");
@@ -134,12 +141,19 @@ if(self!==top){
     }
   },true);
 }else{
-  document.addEventListener("DOMContentLoaded",function(){
+  function mountBar(){
+    if(document.getElementById("subpageBackBar"))return;
     const bar=document.createElement("div");
-    bar.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 14px;background:#eef3f0;border-bottom:1px solid #cbd5cf;font:14px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
-    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#94a39c">|</span><a href="../" style="color:#164e43;text-decoration:none">← 行程页</a>';
-    document.body.prepend(bar);
-  });
+    bar.id="subpageBackBar";
+    bar.style.cssText="display:inline-flex;gap:10px;align-items:center;margin:8px 0 12px;padding:6px 12px;border-radius:10px;background:#e8efe9;border:1px solid #c5d4c9;font:13px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
+    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#8da397">|</span><a href="../" id="subBackTrip" style="color:#164e43;text-decoration:none">← 行程页</a>';
+    const host=document.querySelector("main")||document.body;
+    host.prepend(bar);
+    const back=bar.querySelector("#subBackTrip");
+    if(back)back.addEventListener("click",function(e){if(isFromTrip()){e.preventDefault();history.back();}});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountBar,{once:true});
+  else mountBar();
 }
 })();</script>
 </html>

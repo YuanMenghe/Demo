@@ -70,6 +70,13 @@ el('plus').onclick=()=>zoom(z*1.5);el('minus').onclick=()=>zoom(z/1.5);el('fit')
 el('alpha').oninput();select(location.hash==='#photo'?1:0)
 </script><script>(function(){
 const pageMap={"良渚卫星图.html":"map.html","良渚神徽.html":"jade.html","良渚看图课.html":"album.html","良渚三小时.html":"guide.html","map.html":"map.html","jade.html":"jade.html","album.html":"album.html","guide.html":"guide.html"};
+function isFromTrip(){
+  try{
+    if(!document.referrer||history.length<=1)return false;
+    const u=new URL(document.referrer);
+    return u.origin===location.origin&&/\/deqing-annual-202612\/(?:index\.html)?$/.test(u.pathname);
+  }catch(e){return false;}
+}
 if(self!==top){
   document.addEventListener("click",function(e){
     const a=e.target.closest&&e.target.closest("a");
@@ -85,12 +92,19 @@ if(self!==top){
     }
   },true);
 }else{
-  document.addEventListener("DOMContentLoaded",function(){
+  function mountBar(){
+    if(document.getElementById("subpageBackBar"))return;
     const bar=document.createElement("div");
-    bar.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 14px;background:#eef3f0;border-bottom:1px solid #cbd5cf;font:14px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
-    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#94a39c">|</span><a href="../" style="color:#164e43;text-decoration:none">← 行程页</a>';
-    document.body.prepend(bar);
-  });
+    bar.id="subpageBackBar";
+    bar.style.cssText="display:inline-flex;gap:10px;align-items:center;margin:8px 0 12px;padding:6px 12px;border-radius:10px;background:#e8efe9;border:1px solid #c5d4c9;font:13px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
+    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#8da397">|</span><a href="../" id="subBackTrip" style="color:#164e43;text-decoration:none">← 行程页</a>';
+    const host=document.querySelector("main")||document.body;
+    host.prepend(bar);
+    const back=bar.querySelector("#subBackTrip");
+    if(back)back.addEventListener("click",function(e){if(isFromTrip()){e.preventDefault();history.back();}});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountBar,{once:true});
+  else mountBar();
 }
 })();</script>
 </html>
