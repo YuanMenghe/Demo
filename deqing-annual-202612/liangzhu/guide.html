@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>良渚｜从一粒稻到一座城</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183934;background:#f6f3e9;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:960px;margin:auto;padding:24px 5% 60px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,small,.tag{font-size:13px;color:#68634f;letter-spacing:1px}h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.4;margin:.5em 0}h1{font-size:clamp(29px,5vw,48px)}h2{font-size:26px}h3{font-size:21px}p{margin:.55em 0 1em}button,select{font:inherit;color:inherit;border:1px solid #b2bcae;background:transparent;padding:8px 13px;border-radius:8px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#164d45;color:#fff}nav{position:sticky;top:0;background:#f6f3e9;z-index:2;padding:10px 0;border-bottom:1px solid #b6b7a7}nav button{flex:1;border:0;padding:8px 2px}article,details,.paper{background:#fffcf5;border-radius:12px;padding:clamp(14px,3vw,28px);margin:16px 0}summary{cursor:pointer;font-weight:600}a{color:#18675e;text-underline-offset:4px}b,.rust{color:#97451d}.row{justify-content:flex-start}.row button{flex:auto}svg{display:block;width:100%;height:auto}figure{margin:16px 0 0;border-radius:15px;overflow:hidden;background:#e3e7d9}figcaption{padding:9px 16px;font-size:13px}.hint{padding:10px 16px;border-left:3px solid #ae6a37;background:#f1eddd;margin:14px 0}.quiz button{display:block;text-align:left;width:100%;margin:8px 0}.result{margin-top:12px;color:#86502d}.stop{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid #d8d7ca;padding:16px 0}.stop h3{margin:0}.stop p{margin:6px 0}time{color:#97451d;font-variant-numeric:tabular-nums;font-weight:600}label{display:block;padding:8px 0}input{accent-color:#185949;width:18px;height:18px;vertical-align:middle}footer{font-size:14px;margin-top:30px}#scene g[data-i]{transition:opacity .25s}section{padding-top:14px}section[hidden]{display:none}@media(max-width:560px){.stop{display:block}nav{gap:2px}nav button{font-size:14px}.row button{font-size:15px;padding:8px}main{padding:16px 4% 50px}header{letter-spacing:0}figure{margin-inline:-2%}}@media print{nav,button,select{display:none}section[hidden]{display:block}article,.stop{break-inside:avoid}body{font-size:12px}}
+</style>
+<main>
+<header><span>杭州余杭　／　新石器时代晚期</span><span>约公元前 3300—2300 年</span></header>
+<h1>良渚，从一粒稻到一座城</h1>
+<p>五千年前，山谷里的水、村庄里的稻米和墓里的玉，怎样把一群人联系在一起？</p>
+<div class="hint"><a href="map.html#dams">全域坝群</a>　<a href="map.html#rain">汇水实验</a>　<a href="map.html#site">高台与城墙</a>　<a href="map.html#sequence">三期遗址</a>　<a href="album.html#eight">八组器物</a>　<a href="jade.html#photo">神徽图层</a></div>
+<nav id="nav"></nav>
+<section>
+<div class="tag">01　／　时间与空间</div><h2>先把三个“良渚”分开</h2>
+<p><strong>良渚文化</strong>是考古学家给太湖流域等地一批有共同特征的遗存起的名字。<strong>良渚古城</strong>是其中规模突出的一处中心。你要去的<strong>遗址公园</strong>展示了这座城的一部分。三者的范围差得很远。</p>
+<div class="paper"><div class="row" id="years"></div><div id="history" aria-live="polite"></div></div>
+<h2>让沙盘退回筑墙之前</h2>
+<div class="paper"><div id="ages" class="row"></div><figure><img style="width:100%;display:block" id="agePic" alt=""><figcaption id="ageCap"></figcaption></figure><p id="ageNote" aria-live="polite"></p><a href="https://www.lzmuseum.cn/QiTa1/2026825302829.html">考古分期与图据</a>　<a href="map.html#site">对照两种地基</a></div>
+<h2>从莫角山认方向</h2>
+<div class="hint"><a href="./map.html" target="_blank"><strong>打开高清卫星图 ↗</strong></a>　从 3.7 公里的古城近景，拉远到 17 公里的堤坝分布，再看 51 公里范围的三面山地。每次拉远，框内就是前一张图。</div>
+<p>先读城里的“工”字水路，再看两座天然小山怎样卡住城墙的两个角。点「城外山水」把视线放远。</p>
+<style>svg text{font:bold 21px sans-serif;fill:#173e36}#scene text{text-anchor:middle;font-size:24px}#scene .water{fill:#155c78}#scene .sub{font:21px sans-serif}#scene .focus{stroke:#a4491b;stroke-width:5}#scene figcaption{border-top:1px solid #c5cebc}</style>
+<div class="row" id="layers"></div>
+<figure id="scene"></figure>
+<article id="geo" aria-live="polite"></article>
+<details open><summary>今天还能找到哪些河？</summary>
+<p>良渚博物院介绍的 51 条古河道中，有三处水道延续至今。到现场可以对照这些地名。</p>
+<p><b>河池头</b>　在北城墙一带。考古报告把北区横向主干道记为“古河道 1”。两者各自指向的完整河段范围还有待核对，图上沿用考古编号。</p>
+<p><b>良渚港</b>　古城南部东西向的水道，良渚人利用天然河道加以改造。看沙盘时，从这条横向水路寻找向北伸出的岔口。</p>
+<p><b>钟家港</b>　莫角山东侧，今天公园里有同名站点。发掘区里有的河段逐渐淤浅，有的地方用淤泥和草裹泥填平，原本隔水相望的两片台地就这样连在了一起。站在水边也可以想象脚下的陆地曾经行船。</p>
+<p>这里用的是今天的地名和考古编号。五千年前人们怎样称呼这些河山，至今仍是个谜。</p>
+<a href="https://www.lzmuseum.cn/QiTa1/2025554805551.html" target="_blank">博物院 · 三处古水道</a>　<a href="https://www.lzsite.cn/wap/details.aspx?id=2936" target="_blank">钟家港发掘记录与水路图</a></details>
+<details><summary>地图上的“山”，哪些是人堆起来的？</summary>
+<p><b>雉山、凤山</b> 是两座天然小山。东北角的雉山接东墙和北墙，西南角的凤山接西墙和南墙。把两点连起来，就是内城的一条对角线。</p>
+<p><b>莫角山</b> 又名古尚顶，是人工营建的大台地。台上还有大莫角山、小莫角山、乌龟山三处小台基。<b>反山</b> 是莫角山西北侧的墓地，<b>池中寺</b> 是南侧发现大量炭化稻谷的台地。</p>
+<p><b>大遮山、大雄山</b> 是城外北、南两侧的山地。更远的视野里，西面是瓶窑窑山一带，东南面还有大观山。今天的东苕溪绕过古城西、北两侧；古水系研究提出过从大观山以南向东流的复原方案。</p>
+<a href="https://www.lzmuseum.cn/LiangBoXinWen/2026195055192.html" target="_blank">雉山与凤山</a>　<a href="https://www.lzsite.cn/YiChanZhanShi/2023522611527.html" target="_blank">城址区台地</a>　<a href="https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552753.shtml" target="_blank">东苕溪古水系研究</a></details>
+<details><summary>这座城是怎样被重新发现的？</summary><p>1936 年施昕更开展发掘，先看见陶器等遗物。1986 年反山大墓让人看见权力差异。2007 年确认古城之后，墓地才有了城市坐标。再把外围坝群拼进来，问题就从“谁有玉”扩大到“谁能组织一片区域”。</p></details>
+</section>
+<section hidden><div class="tag">02　／　考古推理</div><h2>假设几个村庄也能一起修坝</h2>
+<article><h3>如果只想守粮，为什么要围起约 3 平方公里？</h3>
+<p>先想象一个选择。只管一座仓库，守仓门就够了。换成一片有住宅、作坊、仪式场所和许多水道的城区，每家各守一个入口，船只照样得靠岸，雨季照样要找高地。把高地连起来，在水道穿过处留口，几件事就可以一起解决。谁来组织这项工程，谁也更有机会决定哪些地方向哪些人开放。</p>
+<p>这是一种可能的过程。要找出真正的起因，先选一个推测，看看什么发现会让它更有说服力。</p><div class="row" id="causes"></div><div id="testCause" aria-live="polite"></div></article>
+<p>想象两种生活。第一种，平时各村自己做主，遇到洪水才一起出工。第二种，平日里也有人在城里调度粮食、组织人手。哪一种更像良渚？</p>
+<div id="cases"></div>
+<article><h3>为什么考古学家看重这几个地点的距离？</h3><p>站在沙盘前，先找到莫角山。你会发现，大批粮食储存在附近，反山的显贵也葬在近旁。再把视线移到城外，水坝一直延伸到山谷。修坝可以靠各村合力，储粮、营建和礼仪活动却都围绕同一座城展开。这让第二种解释更有说服力。</p><p>联合国教科文组织称良渚为<strong>区域性早期国家</strong>。“区域”两个字很值得记住。城里的人要吃饭，粮食从周边田野运来。城里人要安居，得有人在远处的山口治水。沿着稻谷和水的来路，你就能看见这座城与周围村落的联系。</p></article>
+<div id="quiz"></div></section>
+<section hidden><div class="tag">03　／　展柜前的眼睛</div><h2>先认形，再问它和谁在一起</h2>
+<div class="hint"><a href="./album.html">打开实物看图课 ↗</a>　比较崧泽陶壶的内外两层、反山和福泉山的神人兽面、漆杯遗存和复原件，再找找良渚之后流传到成都的琮。</div>
+<figure><svg viewBox="0 0 600 210" role="img" aria-label="琮、璧、钺外形识别示意">
+<g stroke="#32594c" stroke-width="2" fill="#96ad8b"><path d="M44 65L108 88V163L44 138Z"/><path fill="#688d78" d="M108 88L169 61V133L108 163Z"/><path fill="#bed0a3" d="M44 65L107 38L169 61L108 88Z"/><ellipse cx="106" cy="62" rx="34" ry="13" fill="#43675b"/><path d="M46 89L108 112L168 85M46 113L108 136L168 109" fill="none"/><circle cx="299" cy="100" r="64"/><circle cx="299" cy="100" r="22" fill="#e3e7d9"/><path d="M463 38H521L552 142Q492 171 432 142Z"/><circle cx="492" cy="65" r="9" fill="#e3e7d9"/></g>
+<g text-anchor="middle"><text x="105" y="192">琮 cóng</text><text x="300" y="192">璧 bì</text><text x="492" y="192">钺 yuè</text></g></svg><figcaption>器形示意 · 看琮的转角、璧的圆孔和钺的宽刃。</figcaption></figure>
+<div id="jade"></div>
+<article><h3>陶罐上刻了什么？</h3><p>找到南湖刻符陶罐或图版，挑一个你最容易认出的符号，沿着罐身找一圈。它出现了几次？每次旁边都刻着什么？考古学家也会从这些重复的组合入手，寻找古人使用符号的规律。</p></article>
+<h2>只多看三份材料</h2>
+<p>① <a href="https://www.lzsite.cn/wap/details.aspx?id=2186" target="_blank">古城考古图录</a>　遮住图注，试着在图 2 找反山，在图 3 找人工堆土。</p>
+<p>② <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5748178/" target="_blank">水利研究原文</a>　直接翻图 1 和图 3，找谷口和草裹泥。想想为什么坝要建在那里。</p>
+<p>③ <a href="https://www.lzmuseum.cn/LiangBoXinWen/2022223804221.html" target="_blank">良渚博物院的神徽图解</a>　从完整图像看到简化图像，再回看展柜里的折角。</p>
+</section>
+<section hidden><div class="tag">04　／　博物院与公园实走路线</div><h2>从博物院到古城南门</h2>
+<details><summary>展厅里的东西，出馆后去哪里找？</summary>
+<p><b>一厅 · 稻谷 → 池中寺</b>　把粮仓位置记在莫角山南边。到高台上面朝南，想象成船的稻米怎样靠近台地。</p>
+<p><b>二厅 · 水利沙盘 → 南城墙</b>　馆里看远处的谷口高坝，公园里看墙底垫石、墙体宽度和水陆出入口。老虎岭在西北方向，单独成园。<a href="map.html#dams">沙盘对照</a></p>
+<p><b>三厅 · 玉琮与玉钺 → 反山</b>　在沙盘上从莫角山往西北找反山。再看<a href="jade.html#photo">玉琮王纹样</a>，回忆同墓玉钺上的神徽。园区时间短时，这一步在馆内完成。</p>
+<p><b>莫角山坡脚</b>　先认天然山体与人工台地，再找台地上更小的三处高台。切换<a href="map.html#site">钻探剖面</a>，体会东、西填土的厚度差。</p></details>
+<div id="modes" class="row"></div><div id="route"></div>
+<details open><summary>入园前，先把返程问清楚</summary><p>“我们要从南门取随身物品返程。今天到莫角山再回南门，连候车、走到出口，最慢要多久？哪一站可以上车？如果只看陆城门，能否原路走回？”</p><p>博物院和公园分别确认大件寄存、领取地点。查「良渚古城」小程序的场次、门票和车辆，上午票按票面截止检票。博物院近期公告称个人凭有效身份证件入馆，团队另约。带证件，行前复核当日公告。</p><p><a href="tel:057188773875">博物院 0571-88773875</a>　<a href="tel:057185855300">古城 0571-85855300</a></p></details>
+<h2>离开时，能讲清这五句吗？</h2><div id="checks"></div>
+<details><summary>试着给同行的人讲一分钟</summary><p>五千年前，太湖流域已经有了这样一座城。站在莫角山，脚下的高地是人一点点垫起来的。往城外看，有人把谷口和平原的坝连成系统。往城里看，粮食集中储存，精细的礼玉又集中在少数墓葬里。各村一起防洪可以解释修坝，可为什么资源和特殊待遇也反复向一个中心集中？这是我们把良渚理解为区域性早期国家的理由。</p></details></section>
+<div class="row"><button id="next"></button></div>
+<footer><details><summary>资料出处与使用说明</summary>
+<p><a href="https://whc.unesco.org/en/list/1592/" target="_blank">世界遗产委员会 · 年代、范围与早期国家</a>　<a href="https://www.lzsite.cn/wap/details.aspx?id=2186" target="_blank">古城结构与发掘图</a>　<a href="https://www.lzmuseum.cn/LiangBoXinWen/2023744235744.html" target="_blank">稻谷与草裹泥</a>　<a href="https://www.gqb.gov.cn/news/2023/0503/56979.shtml" target="_blank">发掘者谈反山 M12</a>　<a href="https://www.lzmuseum.cn/LiangBoXinWen/2025244946247.html" target="_blank">玉器及钺的位置</a>　<a href="https://www.sciengine.com/SSTe/doi/10.1360/SSTe-2020-0327" target="_blank">环境变化研究</a></p>
+<p><a href="https://www.lzmuseum.cn/ChangSheZhanLan/index.html" target="_blank">常设展览</a>　<a href="https://www.lzmuseum.cn/ZhanTingLueTu/" target="_blank">展厅略图</a>　<a href="https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=5233" target="_blank">入馆说明</a>　<a href="https://www.lzmuseum.cn/LiangBoXinWen/2026735185736.html" target="_blank">园区站点参考</a></p>
+<p>时间为参考预算。原件、复制品及临时调整以展签和公告为准。正文与示意图可离线使用，原图链接需要联网。勾选尽量保存在本机浏览器。</p></details></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), names=['读懂城','辨证据','看器物','走现场']
+function group(id,items,fn){
+let box=$(id);items.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{[...box.children].forEach((e,j)=>e.setAttribute('aria-pressed',i===j));fn(i)};box.append(b)});box.firstChild.click()}
+let page=0
+group('nav',names,i=>{page=i;document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);$('next').textContent=i===3?'回到开头 ↑':'下一章 · '+names[i+1]+' →';window.scrollTo(0,0)})
+$('next').onclick=()=>$('nav').children[(page+1)%4].click()
+const hist=[
+['在良渚之前','江南已有悠久的种稻传统。想象一户人家收割、脱粒、储藏。农业能养活一家人，怎样才能让不种田的工匠也长期吃上饭？'],
+['约公元前 3300—2300 年','良渚文化延续约千年，处在长江下游新石器时代晚期，早于商代。这一千年里城市不断变化，沙盘常把不同时段的发现放在同一张图上。看图时要追问哪些设施曾同时运作。'],
+['公元前 2300 年前后','古城逐渐衰落。研究者在沉积层和气候记录里找到了强降雨与洪水的线索。想想这座水城最依赖的三样东西，稻田、粮仓和河道。连日暴雨会先影响哪一处？'],
+['更晚的商周','从良渚古城衰落到商代晚期的殷墟，隔了约一千年。殷墟出土的琮，依然有熟悉的方身和圆孔。把两个时代的琮摆在一起，我会先看转角，找找良渚人刻在那里的那双眼睛。']]
+group('years',['种稻在先','良渚千年','古城衰落','后来的琮'],i=>$('history').innerHTML='<h3>'+hist[i][0]+'</h3>'+hist[i][1])
+$('years').children[1].click()
+const ages=[
+['museum5-12.jpg','筑城前 · 北村聚落沙盘','先看高低两级台地。居住和墓葬已有空间分隔。想一想，围住贵族居住区要解决什么问题？'],
+['research1.jpg','约 5000 年前 · 中期长垄与反山院落','反山外围已发现院墙，莫角山与长垄相连。这时出现在眼前的边界围着特定场所。雉山、凤山在稍后的城墙上占据两个角，两山连线对更早台地选址的影响仍待考证。'],
+['research0.jpg','约 4850 年前内城墙开始营建 · 图示晚期格局','橙色轮廓显示内城与后来逐渐出现的外郭。把手指从西北山谷的库区移到古城，想想生活区、仪式场所和作坊之间要安排多少条路。']]
+group('ages',['贵族聚落','宫殿与王陵','城墙与外郭'],j=>{let [src,t,n]=ages[j];$('agePic').src='assets/'+src;$('agePic').alt=t;$('ageCap').textContent=t;$('ageNote').textContent=n})
+const tests=[
+['运粮与仓储','池中寺的炭化稻谷至少来自六个产地，多地供粮确实存在。发掘简报提到三座晚期房基，还提到稻谷堆积。房基的年代要与稻谷的年代分别核对。','如果筑墙前粮仓先扩建、码头也在同一时期集中，供粮压力推动筑墙的解释会更有力。多处产地可以来自征收、交换或共同储备。','https://www.lzsite.cn/wap/details.aspx?id=3522'],
+['出入与身份','北村有高低台地和隔离设施，反山有院墙。在全城筑墙之前，人们已经在划分特定场所。','把水门内外同期住宅、作坊和日用器组合放在一起比。若不同人群在筑墙后才明显分开，城墙可能参与塑造了新的生活秩序。','https://www.lzmuseum.cn/QiTa1/2026825302829.html'],
+['临水居住','墙顶有建筑遗迹，城河里有晚期生活堆积。墙顶确实提供过居住空间。','如果最早一层墙顶就有成排房屋，营建时预留居住用地的解释更有力。若隔了很久才盖房，则可能是后来的利用。','https://publications.asia.si.edu/jades/essay-liu-bin.php'],
+['墓地与世代','反山有多座高等级墓葬，一座富墓之外，还能比较其他墓地的礼玉组合。','要判断这种差异维持了几代，需比较分期明确的早晚墓葬。要追问身份是否由家族继承，还要看亲缘证据、儿童墓待遇及其与普通墓的差别。','https://www.lzsite.cn/wap/details.aspx?id=2186']]
+group('causes',tests.map(r=>r[0]),j=>{let [,a,b,url]=tests[j];$('testCause').innerHTML='<p><b>已发现</b>　'+a+'</p><p><b>接着查</b>　'+b+'</p><a href="'+url+'">核对发掘与研究资料</a>'})
+const geo=[
+['为什么要在山口筑坝？','山谷把来水集中到狭窄出口。高坝拦蓄山洪，平原低坝和长堤参与调水。部分坝体里发现草叶包裹的泥块，像把湿泥分成一袋袋搬运堆筑。约 5100 年前已有大规模水利建设。','二厅沿山谷往平原看。古城公园的一圈看不到整套外围水利。'],
+['水怎么穿墙？','城墙底部常见石块铺垫，上面堆土。考古识别出多处水城门，河道贯通城内外。想象你撑着一船稻谷进城，会从哪里穿过城墙？','二厅找水道穿墙处。进公园南门后，沿指示牌找陆城门，看看步行进城的人走哪条路。'],
+['高台为什么叫“山”？','莫角山台底约 630 × 450 米，近 30 万平方米。假设每步 75 厘米，仅长边就要约 840 步。考古钻探显示不同部位堆土厚度不同，台上还有三处更小的台基。','在沙盘上数一数大台上的小台基。到了坡脚再抬头看，想象当年高台上的木构建筑有多显眼。'],
+['一粒米和一大片稻谷有什么不同？','在池中寺，研究者依据炭化稻谷堆积推算储量约 20 万公斤。假如每袋装 50 公斤，足足能装 4000 袋。把这么多粮食运到一处，要动用多少船、多少人？','一厅看稻谷，二厅找池中寺和莫角山。到了园里，试着从田边找一条通往粮仓的水路。'],
+['先找到反山，再找 M12','反山在莫角山西北侧。1986 年发掘出 11 座良渚大墓。M12 是第 12 号墓的考古编号，出土玉琮王和玉钺王。','三厅记出土地。园内有时间再去反山展示馆，重点看墓群布局和器物在墓中的位置。']]
+geo.push(['“工”字中间那一竖在哪里？','先找莫角山，再向东看。钟家港（古河道 17）大致从西北斜向东南，北接古河道 1，南接良渚港。三段水路连起来，像一个略斜的“工”字。','二厅找三条主水路。园里经过钟家港时，看看两岸的台地。考古人员在这一带发现了制玉留下的玉钻芯。'])
+const outer='<text x="276" y="51">北 · 大遮山</text><text x="130" y="114">西北 · 谷口高坝</text><text x="367" y="114">北 · 塘山长堤</text><text x="273" y="177" class="water">东苕溪（今）· 城西和城北</text><text x="83" y="256">西 · 窑山</text><rect x="185" y="210" width="170" height="80" rx="12" fill="#efcf96"/><text x="270" y="259">良渚古城</text><text x="456" y="256">东 · 平原</text><text x="405" y="342">东南 · 大观山</text><text x="270" y="410">南 · 大雄山</text>'
+const inner='<text x="268" y="34" class="sub">北 ↑</text><g fill="#bfd2b1"><rect data-id="1" x="376" y="19" width="152" height="46" rx="23"/><rect data-id="1" x="12" y="379" width="152" height="46" rx="23"/></g><text x="452" y="51">东北 · 雉山</text><text x="88" y="410">西南 · 凤山</text><g fill="none" stroke="#4083a1" stroke-width="9" stroke-linecap="round"><path d="M40 110H500M332 110L393 352M40 352H500"/></g><text class="water" x="186" y="88">北区 · 古河道 1</text><text class="water" x="449" y="220">钟家港</text><text class="water sub" x="449" y="249">古河道 17</text><text class="water" x="290" y="399">南部 · 良渚港</text><rect data-id="4" x="30" y="135" width="124" height="48" rx="8" fill="#e6c2a6"/><text x="92" y="167">反山</text><rect data-id="2" x="137" y="201" width="166" height="58" rx="8" fill="#edc083"/><text x="220" y="239">莫角山</text><rect data-id="3" x="155" y="278" width="130" height="47" rx="8" fill="#efda9c"/><text x="220" y="310">池中寺</text>'
+group('layers',['城内水路','城墙两角','莫角山','粮仓','反山','城外山水'],j=>{
+let i=[5,1,2,3,4,0][j],big=i===0
+$('scene').innerHTML='<svg viewBox="0 0 540 444" role="img" aria-label="'+(big?'古城外围山水方位':'古河道 1 和良渚港经莫角山东侧的钟家港相接')+'">'+(big?outer:inner)+'</svg><figcaption>'+(big?'外围方位索引 · 以古城为中心，东苕溪标今天的方位。':'内城方位示意 · 上北下南。蓝线表示古水路如何相接，河形和距离已简化。')+' <a href="https://www.lzsite.cn/wap/details.aspx?id=2186" target="_blank">考古原图 '+(big?'5 · 外围水利':'2 · 古城结构')+' ↗</a></figcaption>'
+$('scene').querySelectorAll('[data-id="'+i+'"]').forEach(e=>e.classList.add('focus'))
+let [q,a,b]=geo[i];$('geo').innerHTML='<h3>'+q+'</h3><p>'+a+'</p><div class="hint">'+b+'</div>'})
+const evidence=[
+['01　工程很大，就能断定有国王吗？','谷口高坝、平原低坝和长堤分布在不同地形上。','比起搬了多少土，更有价值的是不同地点的设施在水系里相互配合。说明有人能协调许多劳动者。','村庄也可能为了共同安全合作。'],
+['02　为什么要把城中心垫得这么高？','层层围合的城市中，有巨型中心台地、建筑基址、专门墓地和作坊区。','营建高台、制作器物、安葬显贵，各有专门的场所。这种布局让人看到了城市里的分工。','在湿润的江南，垫高地面也有防潮避洪的好处。'],
+['03　如果庄稼由各家收、各家吃？','在靠近核心区的池中寺发现大面积炭化稻谷堆积。','大宗粮食集中出现，让跨家庭汇集粮食、供应非农人口成为合理解释。','也可能是共同备荒或集体宴飨。'],
+['04　如果只有一个人特别富有？','反山多座大墓集中出现高成本玉器。M12 中的琮、钺、柱形器都可见相似图像，其他墓地也能见到相关礼玉。','比较同时期不同墓地的器种、组合、数量与位置。如果相似的礼玉组合反复出现在少数大墓里，就能看出一套区分身份的规矩。','一场葬礼也能看出家族的心愿。亲人挑了哪些东西陪伴逝者，又把它们摆在了哪里？']]
+$('cases').innerHTML=evidence.map(([q,a,b,c])=>'<details><summary>'+q+'</summary><p><b>发现</b>　'+a+'</p><p><b>推论</b>　'+b+'</p><p><b>另一种可能</b>　'+c+'</p></details>').join('')
+const qs=[
+['挖到一件精美玉琮，最值得补问什么？',['值多少钱？','出自哪座墓，旁边有什么，其他墓也有吗？','是不是国王亲手做的？'],1,'出土位置和共存关系能把器物变成社会关系的线索。'],
+['两地都出土神人兽面纹，能推出什么？',['两地分享某种图像传统','两地由同一位君主征税'],0,'人群交往、模仿和交换都能传播图像。'],
+['哪条新发现最会削弱“玉器标示少数人身份”的推论？',['发现又一座水坝','普通家庭墓与高等级墓普遍有相同数量、组合和工艺的玉器','新发现的钺更大'],1,'一种物品若人人同样拥有，它区分身份的能力就变弱。这个反例针对用玉等级，其他工程证据仍在。']]
+$('quiz').innerHTML=qs.map(([q,opts],i)=>'<article class="quiz"><h3>'+q+'</h3>'+opts.map((v,j)=>'<button onclick="answer(this,'+i+','+j+')">'+v+'</button>').join('')+'<div class="result" aria-live="polite"></div></article>').join('')
+function answer(el,i,j){el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',el===b));el.parentNode.lastChild.textContent=(qs[i][2]===j?'判断成立。':'再想一步。')+qs[i][3]}
+const jade=[
+['琮　把目光移到转角','外方内圆，先看孔，再顺一条棱向两旁找对称的眼睛。部分琮把图像分布在相邻两面，正盯一个平面反而看不全。','看玉琮王图版，先找上方羽冠与人脸，再看下方大眼兽面。回到简化纹样，找哪些部分保留了。'],
+['璧　找一块素面的圆盘','先比较外缘和孔缘的厚薄、颜色，再找细刻符号。若见鸟立高台纹，借展柜已有侧光慢慢换角度。','顺着素璧的外缘看一圈。把一块玉料磨圆、磨平，再从中间钻出一个规整的孔，你觉得哪一步最费工夫？'],
+['钺　试着把消失的木柄装回去','看宽刃和近顶端的孔。再看复原图，找到上、下端的附件。反山 M12 的钺杖位于墓主左侧。','和一厅的生产工具对照。形似斧、材料珍贵、带神徽又进入大墓，合在一起支持仪仗或权力象征。'],
+['最后回到同一座墓','发掘者介绍，M12 的六件琮里，玉琮王在头部附近，另五件在胸腹一带。和左侧钺杖一起想象，展柜里分散的器物曾在同一个空间里。','把器名换成一句话讲给同伴听。这个人身旁集中了耗费大量工时、带有相似图像的东西。下一步该去比较其他墓。']]
+$('jade').innerHTML=jade.map(([q,a,b])=>'<article><h3>'+q+'</h3><p>'+a+'</p><div class="hint">'+b+'</div></article>').join('')
+const stops=[
+['入馆、问寄存','取图，确认展品轮换。先问反山 M12 出土位置图、古城沙盘和神徽放大图在哪里。'],
+['一厅 · 水乡泽国','找稻谷、石犁和刻符陶器。分清“会种稻”和“能集中供粮”。时间紧先放下刻符。'],
+['二厅 · 文明圣地','先找北，再找莫角山、反山和外围坝群。用手在空中描一遍水路从城外进城的路线。允许拍摄时留一张带方向的全景。'],
+['三厅 · 玉魂国魄','先用 10 分钟认琮璧钺，10 分钟看神徽的完整与简化形态，10 分钟找同墓组合和对照墓。余时看刻纹璧、工艺和佩饰。找不到原件就用图版。'],
+['取物、出门','闭眼指一遍反山在莫角山哪一侧。预留叫车时间，行李多就再提前。'],
+['转场 · 古城南门','按原计划打车，路况有变就压缩园区。'],
+['南门先确认回程','问清是否能带包、寄存耗时、往返和候车。若来回时间无法确定，直接选近线。'],
+['只选一个主景','能确认按时回南门才去莫角山，先看坡脚，再站上台地回望低处，留两分钟安静看水网和远山。否则选南门附近可步行折返的陆城门方向，找城墙走向与开口。'],
+['回南门取物、上车','此时应已回到南门。用这段时间取行李、等车。上段游览须含往返，从 12:20 减去回程和候车时间，再留 10 分钟机动，就是折返点。反山留在沙盘完成。']]
+group('modes',['完整档 · 120＋50 分','紧凑档 · 95＋55 分'],i=>{
+let t=595,d=i?[8,15,27,35,10,15,10,25,20]:[10,20,35,45,10,15,8,27,15],fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+$('route').innerHTML='<div class="hint">'+(i?'09:55 到馆，95 分钟与 55 分钟均含进出、寄存和等待，12:20 回南门、12:40 离开。':'09:55 到馆，120 分钟与 50 分钟均含进出、寄存和等待，12:45 回南门、13:00 离开。')+' 若路况要求更早离开，先缩短园区。</div>'+stops.map(([a,b],j)=>{let start=t;t+=d[j];return '<div class="stop"><time>'+fmt(start)+'–'+fmt(t)+'</time><div><h3>'+a+'</h3><p>'+b+'</p></div></div>'}).join('')+'<p>若到园已过 12:00，先核对票面。排队、寄存或回程无法把握时，留在入口看导览图和近景，必要时直接返程。</p>'})
+;['能把文化、古城、公园分别说清。','能讲清池中寺的稻谷为什么值得关注。','能在图上找出坝、城墙、高台、墓地。','能认琮璧钺，并把琮和钺放回反山 M12。','能给出村落合作的解释，再说出支持早期国家的组合证据。'].forEach((v,i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';let k='lz-study-'+i;try{c.checked=localStorage.getItem(k)==='1'}catch{}c.onchange=()=>{try{localStorage.setItem(k,+c.checked)}catch{}};l.append(c,' '+v);$('checks').append(l)})
+</script><script>(function(){const routeModes=[...document.querySelectorAll('#modes button')];routeModes[location.hash.endsWith('-fast')?1:0]?.click();routeModes.forEach((b,i)=>b.addEventListener('click',()=>{if(self!==top)parent.postMessage({tourPace:i},'*')}));if(location.hash){const idx=location.hash.startsWith('#route')?3:location.hash.startsWith('#proof')?1:0;document.querySelectorAll('#nav button')[idx]?.click();scrollTo(0,0);}})();</script>
+<script>(function(){
+const pageMap={"良渚卫星图.html":"map.html","良渚神徽.html":"jade.html","良渚看图课.html":"album.html","良渚三小时.html":"guide.html","map.html":"map.html","jade.html":"jade.html","album.html":"album.html","guide.html":"guide.html"};
+if(self!==top){
+  document.addEventListener("click",function(e){
+    const a=e.target.closest&&e.target.closest("a");
+    if(!a)return;
+    const raw=a.getAttribute("href")||"";
+    const clean=raw.replace(/^\.\//,"");
+    const [base,hash]=clean.split("#");
+    if(pageMap[base]){
+      e.preventDefault();
+      top.postMessage({page:pageMap[base]+(hash?"#"+hash:"")},"*");
+    }else if(/^https?:\/\//i.test(raw)){
+      a.target="_blank";a.rel="noopener";
+    }
+  },true);
+}else{
+  document.addEventListener("DOMContentLoaded",function(){
+    const bar=document.createElement("div");
+    bar.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 14px;background:#eef3f0;border-bottom:1px solid #cbd5cf;font:14px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
+    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#94a39c">|</span><a href="../" style="color:#164e43;text-decoration:none">← 行程页</a>';
+    document.body.prepend(bar);
+  });
+}
+})();</script>
+</html>

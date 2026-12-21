@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>反山玉琮王 · 神人兽面纹</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;background:#f5f2e8;color:#193d36;padding:18px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font:700 30px/1.3 SimSun,serif;margin:6px 0 15px}small,a{color:#47635b}main{display:grid;grid-template-columns:1fr 282px;gap:16px}nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}button{background:#fffcf4;cursor:pointer;color:inherit;font:inherit;padding:6px 12px;border:1px solid #afbeb2;border-radius:8px;touch-action:manipulation}button[aria-pressed=true],button:active{background:#164e43;color:white}#view{overflow:auto;border-radius:12px;background:#eae7dc;aspect-ratio:1424/1104;position:relative}svg{display:block;width:100%}path{cursor:pointer}aside{background:#fffdf6;border-radius:12px;padding:14px}#list{display:grid;gap:6px;margin:10px 0}#list button{text-align:left;display:flex;align-items:center;gap:7px}i{width:15px;height:15px;border-radius:50%;border:1px solid #0002}#list button:after{content:'＋';margin-left:auto}#list button[aria-pressed=true]:after{content:'✓'}#hint{background:#e4ecdf;padding:10px 14px;border-radius:8px;margin:10px 0}input{width:100%;accent-color:#164e43}#hold{touch-action:none;user-select:none;-webkit-user-select:none}#note,footer{font-size:14px}footer{margin:12px 0}#pic{isolation:isolate}#paint{mix-blend-mode:multiply}#view[data-tab="1"] #paint{mix-blend-mode:normal}#list button:focus-visible{outline:3px solid #b4843e}
+@media(max-width:760px){main{display:block}body{padding:9px;font-size:14px}aside{padding:8px;margin-top:6px}#list{display:flex;flex-wrap:wrap}button{padding:6px 8px}h1{font-size:23px}#list button{gap:4px}nav button{flex:auto}}@media(max-height:850px){body.emb{padding:5px}body.emb header,body.emb footer{display:none}}
+</style>
+<style>body.emb{padding:5px}body.emb header,body.emb footer{display:none}</style>
+<header><small>反山十二号墓　/　玉琮王</small><h1>神人的手，搭在了哪里？</h1></header>
+<nav id="tabs"></nav>
+<main><section><div id="view"><svg id="pic" xmlns="http://www.w3.org/2000/svg"><image id="base"/><g id="paint"></g></svg></div>
+<div class="row"><button id="hold">按住看底图</button><button id="plus">＋ 放大</button><button id="minus">－ 缩小</button><button id="fit">复位</button></div>
+<div id="note"></div></section>
+<aside><strong>颜色图层</strong>　<small>点一下开关</small><div id="list"></div>
+<div class="row"><button id="all">全开</button><button id="off">全关</button><button id="step">逐层看 →</button></div>
+<label>颜色浓度　<output id="pct"></output><input id="alpha" type="range" min="0" max="100" value="57"></label>
+<div id="hint" aria-live="polite"></div><small>切换底图会保留选中的部位。放大后可以滚动或滑动查看。</small></aside></main>
+<footer><a href="album.html">回到看图课</a>　<a href="assets/object4.jpg" target="_blank">完整实物照片</a>　<a href="https://www.chinanews.com/dxw/2023/05-01/10000491.shtml" target="_blank">中新社 · 实物与《良渚玉工》图版</a>　<a href="https://www.lzmuseum.cn/LiangBoXinWen/2022223804221.html" target="_blank">良渚博物院 · 线图</a></footer>
+<script>
+if(self!==top)document.body.className='emb'
+const el=id=>document.getElementById(id),layers=[
+['羽冠','#ffce09','顺着冠顶中央的小尖角向两边看。成排细线从内向外展开，最下方是一条宽帽沿。'],
+['神人面部','#ff7725','在帽沿下找一张倒梯形的小脸。两只小眼睛下面，依次是鼻子和一排牙齿。'],
+['上肢与手','#3097ff','从小脸下方向两边走，到最外侧折回来。手指紧挨着兽眼外侧，拇指向上翘。'],
+['兽面','#29ce72','先看两个巨大的圆眼，再找眼间的横梁。往下是宽鼻和嘴，嘴里有尖牙。'],
+['下肢与爪','#b778ff','从兽眼外下方的小圆卷开始，沿两侧弯曲的腿往里看，最下方有两束向内靠拢的爪。']]
+const pictures=[
+['AI 高清重绘','jade-ai.jpg',1424,1104,'0 0 1424 1104','依据博物院线图重绘。AI 对细纹和牙齿做了简化，可切到线图核对。',[
+'M213 341Q257 324 257 265L257 114Q257 52 319 54L635 54Q715 53 733 23Q749 63 798 57L1102 54Q1165 54 1164 113L1164 268Q1164 325 1218 343L830 375L894 246Q721 264 566 244L616 360Z',
+'M566 244Q721 264 894 246Q844 312 817 405L636 405Z',
+'M26 463Q64 480 58 393Q60 357 119 360L76 305Q197 311 204 275L201 348L614 363L636 409L816 409L831 375L1220 348L1219 292Q1229 322 1331 317L1299 360Q1360 357 1358 405Q1356 450 1400 428L1146 586L1123 532L1153 517Q1111 494 1125 476Q1160 512 1204 488L1290 438Q995 451 941 480Q870 504 847 563Q724 544 606 563Q562 482 458 470L153 445L279 504Q317 524 348 484Q371 491 319 525L351 539L329 594Z',
+'M606 565C524 408 298 515 332 633C362 763 544 803 598 705L662 710L592 725Q554 791 654 790L841 789Q920 782 879 724L793 709L866 702C975 806 1173 695 1146 578C1127 473 922 450 847 566Q722 544 606 565Z M533 859Q533 825 596 825L899 820Q970 829 929 879Q749 918 564 886Q532 879 533 859Z',
+'M289 653L299 676Q350 690 345 724L449 775L526 751L592 774Q612 811 898 777L906 731L999 753L1000 792L1141 707Q1128 665 1197 625Q1191 652 1224 668Q1254 708 1202 739Q1285 840 1312 798Q1226 905 1095 965Q1100 1001 1141 993Q952 1077 968 997L883 981Q839 998 882 1030L805 1034L760 991L713 1042L648 1043Q696 986 625 991L556 1008Q544 1058 388 1014L434 994Q291 954 151 860Q204 894 246 796L274 764Q211 717 279 679Z M533 859Q533 825 596 825L899 820Q970 829 929 879Q749 918 564 886Q532 879 533 859Z']],
+['玉琮实物','object4.jpg',451,815,'5 20 422 327','实物上方第一组纹样。羽冠和兽眼清晰可见，手、腿与爪的磨损处参照线图估标。照片来自视觉中国／中新社。',[
+'M104 124Q117 121 116 69Q117 54 132 56L190 63L210 58L220 70L287 76Q306 75 306 94Q301 146 322 155L237 152L246 121L179 114L189 143Z',
+'M179 114L246 121L229 167L195 162Z',
+'M72 161L83 129L101 125L103 111L110 126L190 145L195 163L229 168L237 152L321 156L323 144L346 152L349 188L303 215L297 201L327 178Q247 163 231 204L187 198Q162 146 95 147L128 175L119 187Z',
+'M187 198C150 140 99 182 131 230Q159 260 183 237L180 252L236 261L243 249C292 279 323 206 280 190Q251 181 231 204Z M174 263L250 273L247 287L175 278Z',
+'M108 226L128 241L151 262L181 251L238 261L269 265L305 246L338 289L299 311L256 324L221 310L210 329L192 314L165 323L83 286Z M174 263L250 273L247 287L175 278Z']],
+['博物院线图','museum0-9.png',748,579,'0 0 748 580','良渚博物院公布的线图。左下方标尺长 1 厘米，可以估一估神人的脸有多小。',[
+'M118 176Q147 166 145 136L145 52Q145 29 172 29L351 28Q379 29 384 13Q390 36 431 30L563 26Q601 26 600 53L599 139Q600 166 628 175L430 196L458 126Q374 137 303 123L326 186Z',
+'M303 123Q374 137 458 126L424 211L335 209Z',
+'M24 240Q43 246 39 209Q39 187 69 188L48 159Q115 160 115 142L114 181L324 187L335 211L425 212L431 196L632 181L631 158L685 164L667 184Q698 184 698 211Q700 235 727 218L594 298L582 274L600 266L580 245L608 254L658 225Q471 233 439 292Q382 282 324 294Q300 236 83 230L154 266L191 252L172 276L189 282L179 304Z',
+'M324 294C270 205 155 277 182 341Q227 426 308 367L349 367Q275 397 342 410L435 406Q490 387 411 366L459 366C553 419 630 330 573 277Q505 221 439 292Z M283 443Q284 420 468 421Q500 428 481 452Q434 466 302 461Q282 458 283 443Z',
+'M158 346Q190 366 243 404L302 375Q311 416 463 395L502 382L524 398L591 362Q602 343 616 324L638 364L624 382Q665 432 675 410L569 501L585 511L509 527L447 505L456 531L395 516L346 537L345 507L271 532L208 519L229 514L90 443Q113 477 147 392Q124 379 158 346Z M283 443Q284 420 468 421Q500 428 481 452Q434 466 302 461Q282 458 283 443Z']]]
+let tab=0,lit=layers.map(()=>true),step=0,z=1
+function button(id,name,fn){let b=document.createElement('button');b.innerHTML=name;b.onclick=fn;el(id).append(b)}
+function refresh(i){
+ Array.from(el('paint').children).forEach((p,k)=>{p.style.display=lit[k]?'':'none';el('list').children[k].setAttribute('aria-pressed',lit[k])})
+ el('hint').textContent=i>=0&&lit[i]?layers[i][2]:lit.some(Boolean)?'先找绿色的大眼睛，再看上面橙色的小脸。试着只留蓝色，找出手指。':'现在是底图。点一个部位，看看你刚才找对了没有。'
+}
+function toggle(i){lit[i]=!lit[i];refresh(i)}
+function zoom(n){let v=el('view'),x=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,y=(v.scrollTop+v.clientHeight/2)/v.scrollHeight;z=Math.max(1,Math.min(5,n));el('pic').style.width=z*100+'%';v.scrollTo(x*v.scrollWidth-v.clientWidth/2,y*v.scrollHeight-v.clientHeight/2)}
+function select(i){
+ tab=i;let [,url,w,h,box,note,paths]=pictures[i]
+ el('view').dataset.tab=i;el('pic').setAttribute('viewBox',box)
+ for(let [k,v] of Object.entries({width:w,height:h,href:'assets/'+url}))el('base').setAttribute(k,v)
+ el('paint').innerHTML=paths.map((d,j)=>'<path fill-rule="evenodd" d="'+d+'" fill="'+layers[j][1]+'"/>').join('')
+ Array.from(el('paint').children).forEach((p,j)=>p.onclick=()=>toggle(j))
+ Array.from(el('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ el('note').textContent=note;zoom(1);refresh(lit.filter(Boolean).length===1?lit.indexOf(true):-1)
+}
+pictures.forEach(([name],i)=>button('tabs',name,()=>select(i)))
+layers.forEach(([name,c],i)=>button('list','<i style="background:'+c+'"></i>'+name,()=>toggle(i)))
+el('all').onclick=()=>{lit.fill(true);refresh(-1)}
+el('off').onclick=()=>{lit.fill(false);step=0;refresh(-1)}
+el('step').onclick=()=>{let i=[3,1,0,2,4][step++%5];lit.fill(false);lit[i]=true;refresh(i)}
+el('alpha').oninput=()=>{el('paint').style.opacity=el('alpha').value/100;el('pct').textContent=el('alpha').value+'%'}
+el('hold').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);el('paint').style.visibility='hidden'}
+el('hold').onlostpointercapture=()=>el('paint').style.visibility=''
+el('plus').onclick=()=>zoom(z*1.5);el('minus').onclick=()=>zoom(z/1.5);el('fit').onclick=()=>zoom(1)
+el('alpha').oninput();select(location.hash==='#photo'?1:0)
+</script><script>(function(){
+const pageMap={"良渚卫星图.html":"map.html","良渚神徽.html":"jade.html","良渚看图课.html":"album.html","良渚三小时.html":"guide.html","map.html":"map.html","jade.html":"jade.html","album.html":"album.html","guide.html":"guide.html"};
+if(self!==top){
+  document.addEventListener("click",function(e){
+    const a=e.target.closest&&e.target.closest("a");
+    if(!a)return;
+    const raw=a.getAttribute("href")||"";
+    const clean=raw.replace(/^\.\//,"");
+    const [base,hash]=clean.split("#");
+    if(pageMap[base]){
+      e.preventDefault();
+      top.postMessage({page:pageMap[base]+(hash?"#"+hash:"")},"*");
+    }else if(/^https?:\/\//i.test(raw)){
+      a.target="_blank";a.rel="noopener";
+    }
+  },true);
+}else{
+  document.addEventListener("DOMContentLoaded",function(){
+    const bar=document.createElement("div");
+    bar.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 14px;background:#eef3f0;border-bottom:1px solid #cbd5cf;font:14px/1.4 system-ui,'Microsoft YaHei',sans-serif;color:#183a35";
+    bar.innerHTML='<a href="index.html" style="color:#164e43;font-weight:600;text-decoration:none">← 良渚漫游</a><span style="color:#94a39c">|</span><a href="../" style="color:#164e43;text-decoration:none">← 行程页</a>';
+    document.body.prepend(bar);
+  });
+}
+})();</script>
+</html>
