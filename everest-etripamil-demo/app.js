@@ -117,6 +117,9 @@
     return (nums || []).map(function (n) {
       var r = getRef(doctor, n);
       if (!r) return "";
+      if (!r.url || r.isDemoRef) {
+        return '<a class="cite-sup cite-demo" href="#demo-ref" data-demo-ref-title="' + esc(r.title) + '" data-demo-ref-meta="' + esc(r.meta || "") + '" title="' + esc("[" + r.num + "] " + r.title + "（示意引文）") + '">[' + r.num + "]</a>";
+      }
       return '<a class="cite-sup" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="' + esc("[" + r.num + "] " + r.title) + '">[' + r.num + "]</a>";
     }).join("");
   }
@@ -282,6 +285,17 @@
         var dlg = document.getElementById(btn.dataset.closeDialog);
         if (dlg && dlg.open) dlg.close();
       });
+    });
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("[data-demo-ref-title]");
+      if (!link) return;
+      e.preventDefault();
+      var titleEl = document.getElementById("demo-ref-title");
+      var metaEl = document.getElementById("demo-ref-meta");
+      var dlg = document.getElementById("dlg-demo-ref");
+      if (titleEl) titleEl.textContent = link.dataset.demoRefTitle || "";
+      if (metaEl) metaEl.textContent = link.dataset.demoRefMeta || "";
+      if (dlg && typeof dlg.showModal === "function") dlg.showModal();
     });
   }
 
@@ -826,6 +840,9 @@
     var intHtml = '<ul class="summary-list">' + s.interests.map(function (t) { return "<li>" + esc(t.text) + citeSupHtml(d, t.cites) + "</li>"; }).join("") + "</ul>";
     var pubHtml = '<ul class="summary-list">' + s.publications.map(function (t) { return "<li>" + esc(t.text) + citeSupHtml(d, t.cites) + "</li>"; }).join("") + "</ul>";
     var refsHtml = (d.references || []).map(function (r) {
+      if (!r.url || r.isDemoRef) {
+        return '<li><a class="ref-link ref-link-demo" href="#demo-ref" data-demo-ref-title="' + esc(r.title) + '" data-demo-ref-meta="' + esc(r.meta || "") + '">' + esc(r.title) + ' · 示意说明</a><span class="ref-meta">' + esc(r.meta) + "</span></li>";
+      }
       return '<li><a class="ref-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + ' ↗</a><span class="ref-meta">' + esc(r.meta) + "</span></li>";
     }).join("");
 
@@ -843,7 +860,7 @@
       '<div class="summary-section"><div class="summary-title">发表与研究</div>' + pubHtml + "</div>" +
       "</div>" +
       '<div class="ref-box"><div class="summary-title">参考文献与原文引文</div><ol class="ref-list">' + refsHtml + "</ol>" +
-      '<div class="ai-note" style="margin-top:6px">演示原型中的编号与链接指向对应检索站点，正式系统直达原文页面。</div></div>';
+      '<div class="ai-note" style="margin-top:6px">学术与试验编号跳转至对应检索平台；标注「示意说明」的条目点击可查看脱敏提示，正式系统直达原文页面。</div></div>';
   }
 
   // View 2: Uncovered Questions Export (No online review system)

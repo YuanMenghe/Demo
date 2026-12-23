@@ -49,7 +49,7 @@ window.DEMO_SEED = (function () {
       references: [
         { num: 1, title: "阵发性室上性心动过速患者院外自我给药管理队列分析（PMID: 39812041 示意）", meta: "PubMed · 2026-08", url: "https://pubmed.ncbi.nlm.nih.gov/" },
         { num: 2, title: "中国多中心 PSVT 急诊与院外序贯管理观察研究（ChiCTR2600084112 示意）", meta: "ChiCTR · 2026-06", url: "https://www.chictr.org.cn/" },
-        { num: 3, title: "新一届心电生理与起搏学组青年委员公示及公开科普主页（示意）", meta: "学会公示 · 2026-04", url: "https://example.org/society-notice" },
+        { num: 3, title: "新一届心电生理与起搏学组青年委员公示及公开科普主页（示意）", meta: "学会公示 · 2026-04", url: "", isDemoRef: true },
         { num: 4, title: "急诊胸痛中心室上速患者序贯转复流程优化登记（ChiCTR2500079308 示意）", meta: "ChiCTR · 2025-11", url: "https://www.chictr.org.cn/" },
         { num: 5, title: "室上速患者院内急救与出院带药处方衔接评价（中文药学期刊示意）", meta: "知网 / 万方 · 2025-12", url: "https://www.cnki.net/" },
         { num: 6, title: "鼻喷钙通道阻滞剂中国人群桥接与真实世界随访项目（示意）", meta: "NMPA / ChiCTR · 2026-05", url: "https://www.chictr.org.cn/" },
@@ -209,7 +209,7 @@ window.DEMO_SEED = (function () {
       },
       references: [
         { num: 1, title: "室上速患者院内急救与出院带药处方衔接评价（示意）", meta: "知网 / 万方 · 2025-12", url: "https://www.cnki.net/" },
-        { num: 2, title: "药事论坛：创新剂型临采审核与安全性监测（示意）", meta: "医院官号 · 2026-04", url: "https://example.org/pharmacy-talk" }
+        { num: 2, title: "药事论坛：创新剂型临采审核与安全性监测（示意）", meta: "医院官号 · 2026-04", url: "", isDemoRef: true }
       ],
       graph: {
         centerLabel: "孙悦",
@@ -278,7 +278,7 @@ window.DEMO_SEED = (function () {
       },
       references: [
         { num: 1, title: "华中多中心心律失常院外急诊衔接管理研究（ChiCTR2600081029 示意）", meta: "ChiCTR · 2026-05", url: "https://www.chictr.org.cn/" },
-        { num: 2, title: "学会官号与公开科普主页动态（示意）", meta: "公开平台 · 2026-08", url: "https://example.org/society-notice" }
+        { num: 2, title: "学会官号与公开科普主页动态（示意）", meta: "公开平台 · 2026-08", url: "", isDemoRef: true }
       ],
       graph: {
         centerLabel: "刘明辉",
@@ -419,7 +419,7 @@ window.DEMO_SEED = (function () {
         topics: ["药占比与绩效", "日间胸痛周转", "医联体协同"]
       },
       references: [
-        { num: 1, title: "合理用药与日间胸痛管理提质交流会纪要（示意）", meta: "医院官网报道 · 2026-03", url: "https://example.org/hospital-news" }
+        { num: 1, title: "合理用药与日间胸痛管理提质交流会纪要（示意）", meta: "医院官网报道 · 2026-03", url: "", isDemoRef: true }
       ],
       graph: {
         centerLabel: "何敏",
@@ -459,7 +459,7 @@ window.DEMO_SEED = (function () {
       },
       references: [
         { num: 1, title: "急诊科快速识别与处理 PSVT 院外复发患者队列（ChiCTR2600085501 示意）", meta: "ChiCTR · 2026-09", url: "https://www.chictr.org.cn/" },
-        { num: 2, title: "公开急诊心律科普短视频简介汇总（示意）", meta: "公开平台 · 2026-10", url: "https://example.org/er-video" }
+        { num: 2, title: "公开急诊心律科普短视频简介汇总（示意）", meta: "公开平台 · 2026-10", url: "", isDemoRef: true }
       ],
       graph: {
         centerLabel: "高翔",
