@@ -151,6 +151,7 @@ jobs:
           mkdir -p site/deqing-annual-202612
           mkdir -p site/feishu-md-fixer
           mkdir -p site/beone-sonrotoclax-rampup
+          mkdir -p site/everest-etripamil-demo
 
           # medical-copilot (built React app)
           cp -r medical-copilot/dist/* site/medical-copilot/
@@ -223,6 +224,11 @@ jobs:
 
           # beone-sonrotoclax-rampup / BeOne 百悦达® 患者爬坡助手（Vite）
           cp -r beone-sonrotoclax-rampup/dist/* site/beone-sonrotoclax-rampup/
+
+          # everest-etripamil-demo / 星必妥® 一线学术支持与医生洞察交互原型（静态页）
+          # 不加入 Hub 导航，只通过直链访问。README 不发布。
+          cp -r everest-etripamil-demo/* site/everest-etripamil-demo/
+          rm -f site/everest-etripamil-demo/README.md
 
           # Root: innocuous 404 (no project links)
           cat > site/index.html << 'ROOT404'

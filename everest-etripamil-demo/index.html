@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  try {
+    var t = localStorage.getItem("everest-etripamil-demo-theme");
+    document.querySelector('meta[name="color-scheme"]').content = (t === "light" || t === "dark") ? t : "light dark";
+  } catch (e) {}
+  </script>
+  <title>NOAH AI · 星必妥® 一线学术支持与医生洞察平台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-stage">跳到主内容</a>
+
+  <!-- Top demo control strip -->
+  <header class="demo-bar" aria-label="演示控制台">
+    <div class="demo-bar-left">
+      <span class="demo-pill">演示原型 · 脱敏数据 · 仅存本机</span>
+      <label class="demo-field" for="account-select">
+        <span class="demo-label">当前账号</span>
+        <select id="account-select" aria-label="切换当前演示账号"></select>
+      </label>
+    </div>
+    <div class="demo-bar-right">
+      <div class="seg-group" role="group" aria-label="专家池权限档位">
+        <button type="button" class="seg-btn" id="tier-basic-btn" data-tier="basic" aria-pressed="false">基础全员版</button>
+        <button type="button" class="seg-btn" id="tier-multi-btn" data-tier="multi" aria-pressed="true">多级权限增选包</button>
+      </div>
+      <div class="seg-group viewport-toggle" role="group" aria-label="视图形态预览">
+        <button type="button" class="seg-btn" id="vp-desktop-btn" data-vp="desktop" aria-pressed="true">电脑网页端</button>
+        <button type="button" class="seg-btn" id="vp-mobile-btn" data-vp="mobile" aria-pressed="false">手机端 H5</button>
+      </div>
+      <div class="seg-group theme-group" role="group" aria-label="界面主题">
+        <button type="button" class="seg-btn" data-theme-choice="system" aria-pressed="true" title="跟随系统主题">系统</button>
+        <button type="button" class="seg-btn" data-theme-choice="light" aria-pressed="false" title="浅色模式">浅色</button>
+        <button type="button" class="seg-btn" data-theme-choice="dark" aria-pressed="false" title="深色模式">深色</button>
+      </div>
+      <button type="button" class="bar-btn" id="btn-open-reset">重置数据</button>
+    </div>
+  </header>
+
+  <!-- Viewport wrapper (turns into centered 390px H5 frame on desktop preview) -->
+  <div id="viewport-shell" class="viewport-shell">
+    <div class="phone-chrome-top" aria-hidden="true">
+      <span class="phone-notch"></span>
+      <span class="phone-label">手机端 H5 预览（390px）</span>
+    </div>
+
+    <div class="app-shell" id="app-shell">
+      <div class="drawer-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <!-- Left sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <div class="sidebar-head">
+          <div class="brand-lockup">
+            <svg class="brand-mark" width="26" height="16" viewBox="0 0 32 18" aria-hidden="true">
+              <circle cx="10.5" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"></circle>
+              <circle cx="21.5" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"></circle>
+            </svg>
+            <span class="brand-name">NOAH AI</span>
+            <span class="brand-sub">星必妥®</span>
+          </div>
+          <button type="button" class="icon-btn sidebar-close" id="btn-close-sidebar" aria-label="收起导航菜单">✕</button>
+        </div>
+
+        <button type="button" class="new-chat-btn" id="btn-new-chat">
+          <span aria-hidden="true">＋</span>
+          <span>新建对话</span>
+        </button>
+
+        <nav class="side-nav" aria-label="功能模块">
+          <button type="button" class="nav-item is-active" data-view="assistant" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>智能助手</span>
+          </button>
+          <button type="button" class="nav-item" data-view="experts">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>500 人专家库</span>
+            <span class="nav-count" id="badge-expert-count">12</span>
+          </button>
+          <button type="button" class="nav-item" data-view="faq">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>FAQ 审核后台</span>
+            <span class="nav-badge" id="badge-faq-pending" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="org">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><path d="M9 6h6M6 9v6a3 3 0 0 0 3 3h6"/></svg>
+            <span>组织与权限管理</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-scroll">
+          <div class="sidebar-section" id="sub-chats-section" hidden>
+            <div class="section-title">下属代表提问（可批注辅导）</div>
+            <div id="sub-chats-list" class="history-list"></div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-title">历史记录</div>
+            <div id="my-chats-list" class="history-list"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-foot" id="sidebar-user-card"></div>
+      </aside>
+
+      <!-- Main content area -->
+      <div class="content-frame">
+        <div class="mobile-topbar">
+          <button type="button" class="icon-btn" id="btn-open-sidebar" aria-label="打开导航菜单">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <span class="mobile-brand">NOAH AI · 星必妥®</span>
+          <button type="button" class="chip-btn" id="btn-mobile-new">新对话</button>
+        </div>
+
+        <main id="main-stage" class="main-stage" tabindex="-1">
+          <!-- View 1: Smart Assistant -->
+          <section id="view-assistant" class="view-section is-active" aria-label="智能助手">
+            <!-- Sub-view A: Home Entry -->
+            <div id="assistant-home" class="assistant-home">
+              <div class="home-center">
+                <div class="home-greeting">
+                  <svg class="brand-mark home-mark" width="44" height="26" viewBox="0 0 32 18" aria-hidden="true">
+                    <circle cx="10.5" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+                    <circle cx="21.5" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+                  </svg>
+                  <h1>今天需要查询什么？</h1>
+                </div>
+
+                <form id="home-composer" class="home-composer" novalidate>
+                  <label class="visually-hidden" for="home-input">输入问题</label>
+                  <textarea id="home-input" rows="3" placeholder="输入你的问题，开始探索..."></textarea>
+                  <div class="composer-bar">
+                    <span class="composer-mode-hint" id="home-mode-hint">当前通道：专家洞察（限定 500 人池）</span>
+                    <div class="composer-actions">
+                      <button type="button" class="icon-btn" id="btn-home-attach" title="附件上传（演示版暂未接入后端）" aria-label="附件上传（演示版暂未接入）">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      </button>
+                      <button type="submit" class="send-btn" aria-label="发送问题">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Feature selector pills OUTSIDE below input box -->
+                <div class="entry-pills" role="group" aria-label="选择功能通道">
+                  <button type="button" class="entry-pill is-selected" data-entry-mode="insight" aria-pressed="true">
+                    <span class="pill-dot" aria-hidden="true"></span>
+                    <span>专家洞察（500 人池）</span>
+                  </button>
+                  <button type="button" class="entry-pill" data-entry-mode="qa" aria-pressed="false">
+                    <span class="pill-dot" aria-hidden="true"></span>
+                    <span>一线学术问答</span>
+                  </button>
+                </div>
+
+                <div class="preset-section">
+                  <div class="preset-label">快速演示场景</div>
+                  <div class="preset-grid" id="preset-grid"></div>
+                </div>
+
+                <div class="scope-strip" id="home-scope-strip"></div>
+              </div>
+            </div>
+
+            <!-- Sub-view B: Active 3-pane Workspace -->
+            <div id="assistant-workspace" class="workspace-split" hidden>
+              <div class="chat-pane">
+                <div class="chat-topbar">
+                  <div class="chat-topbar-left">
+                    <button type="button" class="chip-btn" id="btn-back-home">← 新查询</button>
+                    <span class="chat-title" id="active-chat-title">当前对话</span>
+                    <span class="owner-badge" id="active-chat-owner" hidden></span>
+                  </div>
+                  <button type="button" class="chip-btn detail-toggle-btn" id="btn-open-detail">详情面板</button>
+                </div>
+
+                <div class="chat-scroll" id="chat-messages" aria-live="polite"></div>
+
+                <div class="chat-composer-wrap">
+                  <div class="mini-pills" role="group" aria-label="切换问答通道">
+                    <button type="button" class="mini-pill is-selected" data-entry-mode="insight" aria-pressed="true">专家洞察（500 人池）</button>
+                    <button type="button" class="mini-pill" data-entry-mode="qa" aria-pressed="false">一线学术问答</button>
+                  </div>
+                  <form id="chat-composer" class="followup-composer" novalidate>
+                    <label class="visually-hidden" for="chat-input">继续追问</label>
+                    <input id="chat-input" type="text" placeholder="继续追问该专家，或切换到「一线学术问答」查口径...">
+                    <button type="submit" class="send-btn small-send" aria-label="发送追问">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="drawer-backdrop" id="detail-backdrop" hidden></div>
+
+              <!-- Right Detail Panel -->
+              <aside class="detail-pane" id="detail-pane" aria-label="详情面板">
+                <div class="detail-head">
+                  <div class="tablist" role="tablist" aria-label="详情视图切换">
+                    <button type="button" role="tab" id="tab-graph" class="tab-btn" aria-selected="true" data-detail-tab="graph">详情 · 公开关系网络</button>
+                    <button type="button" role="tab" id="tab-profile" class="tab-btn" aria-selected="false" data-detail-tab="profile">单人画像速览</button>
+                    <button type="button" role="tab" id="tab-source" class="tab-btn" aria-selected="false" data-detail-tab="source">原文溯源</button>
+                  </div>
+                  <button type="button" class="icon-btn detail-close" id="btn-close-detail" aria-label="关闭详情面板">✕</button>
+                </div>
+
+                <div class="detail-panels">
+                  <div role="tabpanel" id="panel-graph" aria-labelledby="tab-graph" tabindex="0">
+                    <div class="panel-inner" id="detail-graph-content"></div>
+                  </div>
+                  <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden="until-found">
+                    <div class="panel-inner" id="detail-profile-content"></div>
+                  </div>
+                  <div role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden="until-found">
+                    <div class="panel-inner" id="detail-source-content"></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- View 2: 500-doctor Expert Library -->
+          <section id="view-experts" class="view-section" aria-label="500 人专家库" hidden>
+            <div class="page-wrap">
+              <div class="page-head">
+                <div>
+                  <h2>500 人专家库（脱敏样本演示）</h2>
+                  <p class="page-sub">按医院省市与大区组合关联，权限范围随当前账号与档位实时生效。</p>
+                </div>
+              </div>
+              <div class="scope-banner" id="experts-scope-banner"></div>
+              <div class="filter-bar">
+                <input type="search" id="expert-search" class="text-input" placeholder="搜索姓名、医院、科室或省市..." aria-label="搜索专家">
+                <select id="expert-region-filter" class="select-input" aria-label="按大区或省市筛选"></select>
+                <select id="expert-dept-filter" class="select-input" aria-label="按科室筛选">
+                  <option value="all">全部科室</option>
+                  <option value="心内科">心内科</option>
+                  <option value="急诊科">急诊科</option>
+                  <option value="药剂科">药剂科</option>
+                  <option value="医院管理">医院管理</option>
+                </select>
+                <div class="filter-chips" role="group" aria-label="按分层筛选">
+                  <button type="button" class="chip-filter is-active" data-exp-tier="all" aria-pressed="true">全部</button>
+                  <button type="button" class="chip-filter" data-exp-tier="key" aria-pressed="false">重点专家</button>
+                  <button type="button" class="chip-filter" data-exp-tier="ordinary" aria-pressed="false">普通专家</button>
+                  <button type="button" class="chip-filter" data-exp-tier="rising" aria-pressed="false">Rising Star 候选</button>
+                </div>
+              </div>
+              <div class="expert-grid" id="expert-grid"></div>
+            </div>
+          </section>
+
+          <!-- View 3: FAQ Review Backend -->
+          <section id="view-faq" class="view-section" aria-label="FAQ 审核后台" hidden>
+            <div class="page-wrap">
+              <div class="page-head">
+                <div>
+                  <h2>FAQ 审核后台与报错记录</h2>
+                  <p class="page-sub">一线未命中上区的问题提交到这里；医学审定发布后，对话再问即可直接命中过审口径。</p>
+                </div>
+              </div>
+              <div class="tablist page-tablist" role="tablist" aria-label="FAQ 后台栏目">
+                <button type="button" role="tab" id="faq-tab-pending" class="tab-btn" aria-selected="true" data-faq-tab="pending">待医学审核（一线提交）</button>
+                <button type="button" role="tab" id="faq-tab-published" class="tab-btn" aria-selected="false" data-faq-tab="published">已发布标准 FAQ</button>
+                <button type="button" role="tab" id="faq-tab-errors" class="tab-btn" aria-selected="false" data-faq-tab="errors">专家报错记录</button>
+              </div>
+              <div class="tab-panels-stack">
+                <div role="tabpanel" id="faq-panel-pending" aria-labelledby="faq-tab-pending" tabindex="0">
+                  <div class="panel-inner" id="faq-pending-list"></div>
+                </div>
+                <div role="tabpanel" id="faq-panel-published" aria-labelledby="faq-tab-published" hidden="until-found">
+                  <div class="panel-inner" id="faq-published-list"></div>
+                </div>
+                <div role="tabpanel" id="faq-panel-errors" aria-labelledby="faq-tab-errors" hidden="until-found">
+                  <div class="panel-inner" id="faq-errors-list"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- View 4: 3-Tier Org & Region Group Permissions -->
+          <section id="view-org" class="view-section" aria-label="组织与权限管理" hidden>
+            <div class="page-wrap">
+              <div class="page-head">
+                <div>
+                  <h2>组织与权限管理</h2>
+                  <p class="page-sub">不开放自助注册。我方仅开通企业管理员，按「企业管理员 → LM（直线经理）→ 一线销售」逐级开号与改权。</p>
+                </div>
+                <div id="org-head-actions"></div>
+              </div>
+              <div class="scope-banner" id="org-gov-banner"></div>
+              <div class="tablist page-tablist" role="tablist" aria-label="权限管理栏目">
+                <button type="button" role="tab" id="org-tab-tree" class="tab-btn" aria-selected="true" data-org-tab="tree">三级汇报树与开号改权</button>
+                <button type="button" role="tab" id="org-tab-groups" class="tab-btn" aria-selected="false" data-org-tab="groups">区域组合设置（华东 / 华中等）</button>
+              </div>
+              <div class="tab-panels-stack">
+                <div role="tabpanel" id="org-panel-tree" aria-labelledby="org-tab-tree" tabindex="0">
+                  <div class="panel-inner" id="org-tree-content"></div>
+                </div>
+                <div role="tabpanel" id="org-panel-groups" aria-labelledby="org-tab-groups" hidden="until-found">
+                  <div class="panel-inner" id="org-groups-content"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Mobile / H5 bottom nav -->
+        <nav class="mobile-bottom-nav" aria-label="底部主导航">
+          <button type="button" class="bnav-item is-active" data-view="assistant" aria-current="page">助手</button>
+          <button type="button" class="bnav-item" data-view="experts">专家库</button>
+          <button type="button" class="bnav-item" data-view="faq">FAQ</button>
+          <button type="button" class="bnav-item" data-view="org">权限</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog 1: Create / Edit Member & Scope -->
+  <dialog id="dlg-member" class="modal" closedby="any" aria-labelledby="dlg-member-title">
+    <form id="form-member" class="modal-form" novalidate>
+      <div class="modal-head">
+        <h3 id="dlg-member-title">开通账号并配置可见范围</h3>
+        <button type="button" class="icon-btn" data-close-dialog="dlg-member" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="member-edit-id">
+        <div class="form-grid">
+          <div class="field">
+            <label for="member-name">姓名（必填）</label>
+            <input id="member-name" type="text" class="text-input" required placeholder="例如：周敏" data-error="err-member-name">
+            <div id="err-member-name" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写成员姓名。</div>
+          </div>
+          <div class="field">
+            <label for="member-contact">企业邮箱或手机（必填）</label>
+            <input id="member-contact" type="text" class="text-input" required placeholder="例如：zhoumin@everest-demo.example" data-error="err-member-contact">
+            <div id="err-member-contact" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写企业邮箱或手机号。</div>
+          </div>
+          <div class="field">
+            <label for="member-role">角色层级</label>
+            <select id="member-role" class="select-input"></select>
+          </div>
+          <div class="field">
+            <label for="member-orgline">所属体系</label>
+            <select id="member-orgline" class="select-input">
+              <option value="direct">自营团队</option>
+              <option value="cso">CSO 团队（与自营隔离）</option>
+            </select>
+          </div>
+          <div class="field field-full" id="member-manager-wrap">
+            <label for="member-manager">直属上级（LM）</label>
+            <select id="member-manager" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="picker-block">
+          <div class="picker-head">
+            <div>
+              <strong>分配可见专家范围</strong>
+              <span class="muted-note" id="member-ceiling-hint"></span>
+            </div>
+            <span class="scope-preview-count" id="member-scope-preview">已匹配 0 位专家</span>
+          </div>
+
+          <div class="picker-tabs">
+            <div class="picker-section">
+              <div class="picker-sublabel">按大区组合勾选</div>
+              <div class="check-chips" id="picker-groups"></div>
+            </div>
+            <div class="picker-section">
+              <div class="picker-sublabel">按省 / 市勾选</div>
+              <div class="province-grid" id="picker-geo"></div>
+            </div>
+            <div class="picker-section">
+              <div class="picker-sublabel">按医院 / 单个专家微调</div>
+              <input type="search" id="picker-doc-search" class="text-input compact-input" placeholder="筛选医院或医生姓名..." aria-label="筛选单个专家">
+              <div class="doc-check-list" id="picker-docs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="dlg-member">取消</button>
+        <button type="submit" class="btn-primary" id="member-submit-btn">保存并生效</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 2: Create / Edit Region Group -->
+  <dialog id="dlg-group" class="modal" closedby="any" aria-labelledby="dlg-group-title">
+    <form id="form-group" class="modal-form" novalidate>
+      <div class="modal-head">
+        <h3 id="dlg-group-title">新建区域组合</h3>
+        <button type="button" class="icon-btn" data-close-dialog="dlg-group" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="group-edit-id">
+        <div class="field">
+          <label for="group-name">大区组合名称（必填）</label>
+          <input id="group-name" type="text" class="text-input" required placeholder="例如：江浙沪核心区" data-error="err-group-name">
+          <div id="err-group-name" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写区域组合名称。</div>
+        </div>
+        <div class="picker-block">
+          <div class="picker-head">
+            <strong>选择包含的省份 / 直辖市</strong>
+            <span class="scope-preview-count" id="group-match-preview">当前样本匹配 0 位专家</span>
+          </div>
+          <div class="check-chips" id="group-provinces-box"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="dlg-group">取消</button>
+        <button type="submit" class="btn-primary">保存区域组合</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 3: Publish Approved FAQ -->
+  <dialog id="dlg-faq-publish" class="modal" closedby="any" aria-labelledby="dlg-faq-title">
+    <form id="form-faq-publish" class="modal-form" novalidate>
+      <div class="modal-head">
+        <h3 id="dlg-faq-title">医学审定并发布标准 FAQ</h3>
+        <button type="button" class="icon-btn" data-close-dialog="dlg-faq-publish" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="faq-pub-id">
+        <div class="field">
+          <label for="faq-pub-question">标准问题</label>
+          <input id="faq-pub-question" type="text" class="text-input" required data-error="err-faq-q">
+          <div id="err-faq-q" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写标准问题。</div>
+        </div>
+        <div class="field">
+          <label for="faq-pub-answer">核准标准答案（上区可直接对医生讲）</label>
+          <textarea id="faq-pub-answer" rows="4" class="text-input" required placeholder="填写经医学终审的标准口径..." data-error="err-faq-a"></textarea>
+          <div id="err-faq-a" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写核准答案。</div>
+        </div>
+        <div class="field">
+          <label for="faq-pub-source">核准依据与出处（页码 / 编号）</label>
+          <input id="faq-pub-source" type="text" class="text-input" required placeholder="例如：星必妥® 中国说明书（2026-09 核准版）" data-error="err-faq-s">
+          <div id="err-faq-s" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写核准出处。</div>
+        </div>
+        <fieldset class="field radio-group">
+          <legend>可见范围</legend>
+          <label class="inline-check"><input type="radio" name="faq-vis" value="all" checked><span>全员可见（含销售与 CSO）</span></label>
+          <label class="inline-check"><input type="radio" name="faq-vis" value="medical_only"><span>仅医学可见（对一线与 CSO 隔离）</span></label>
+        </fieldset>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="dlg-faq-publish">取消</button>
+        <button type="submit" class="btn-primary">审定并发布到第 1 层</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 4: Error Report -->
+  <dialog id="dlg-error-report" class="modal" closedby="any" aria-labelledby="dlg-err-title">
+    <form id="form-error-report" class="modal-form" novalidate>
+      <div class="modal-head">
+        <h3 id="dlg-err-title">专家画像报错修正</h3>
+        <button type="button" class="icon-btn" data-close-dialog="dlg-error-report" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="err-doc-id">
+        <p class="muted-note" id="err-doc-label"></p>
+        <div class="field">
+          <label for="err-field">待修正字段</label>
+          <select id="err-field" class="select-input">
+            <option value="职称 / 科室 / 医院">职称 / 科室 / 医院</option>
+            <option value="学术论文或试验归属">学术论文或试验归属</option>
+            <option value="公开关系连线">公开关系连线</option>
+            <option value="核心关注话题">核心关注话题</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="err-detail">修正说明（必填）</label>
+          <textarea id="err-detail" rows="3" class="text-input" required placeholder="描述需要更正的内容及可核验线索..." data-error="err-report-detail"></textarea>
+          <div id="err-report-detail" class="error-msg"><span role="img" aria-label="错误">⚠</span> 请填写修正说明。</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="dlg-error-report">取消</button>
+        <button type="submit" class="btn-primary">提交至审核后台</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 5: Confirm Reset -->
+  <dialog id="dlg-confirm-reset" class="modal modal-sm" closedby="any" aria-labelledby="dlg-reset-title">
+    <form method="dialog" class="modal-form">
+      <div class="modal-head">
+        <h3 id="dlg-reset-title">重置本机演示数据？</h3>
+        <button type="button" class="icon-btn" data-close-dialog="dlg-confirm-reset" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>将清除本浏览器里新建的账号、修改过的权限与大区组合、辅导意见、新发布的 FAQ 与报错记录，并恢复初始演示状态。</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="dlg-confirm-reset">取消</button>
+        <button type="button" class="btn-danger" id="btn-confirm-reset">确认重置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="a11y-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
