@@ -74,6 +74,7 @@
         <div class="sidebar-inner">
           <div class="sidebar-head">
             <p class="sidebar-eyebrow">目录导航</p>
+            <p id="sidebarSub" class="sidebar-sub"></p>
             <p id="sidebarStats" class="sidebar-stats">已掌握 0 / 0</p>
           </div>
           <nav id="desktopToc" class="toc-nav"></nav>
@@ -83,57 +84,76 @@
       <!-- 主内容区 -->
       <div class="main-col">
         <header class="page-head">
-          <p id="pageEyebrow" class="eyebrow"></p>
           <div class="title-row">
             <h1 id="pageTitle"></h1>
             <span id="headBadge" class="head-badge" hidden></span>
-          </div>
-
-          <!-- 紧凑分段式显示设置与本机工具条（直接外露，控件字号不受正文 xl 撑爆） -->
-          <div class="tools" role="group" aria-label="显示设置与本机管理">
-            <div class="seg" role="group" aria-label="主题模式">
-              <button type="button" class="seg-btn" data-theme-opt="light" aria-pressed="false">浅色</button>
-              <button type="button" class="seg-btn" data-theme-opt="dark" aria-pressed="false">深色</button>
-              <button type="button" class="seg-btn" data-theme-opt="system" aria-pressed="true">自动</button>
-            </div>
-
-            <div class="seg" role="group" aria-label="字号大小">
-              <button type="button" class="seg-btn" data-font-opt="sm" aria-pressed="false">小</button>
-              <button type="button" class="seg-btn" data-font-opt="md" aria-pressed="true">标准</button>
-              <button type="button" class="seg-btn" data-font-opt="lg" aria-pressed="false">大</button>
-              <button type="button" class="seg-btn" data-font-opt="xl" aria-pressed="false">特大</button>
-            </div>
-
-            <div class="tool-actions">
-              <button type="button" id="clearLocalBtn" class="chip-btn" aria-label="清除本机修改" title="清除本机修改">清除</button>
-              <button type="button" id="lockBtn" class="chip-btn chip-danger" aria-label="锁定退出" title="锁定退出">锁定</button>
+            <div class="head-icons">
+              <button type="button" id="clearLocalBtn" class="icon-btn" aria-label="清除本机修改" title="清除本机修改">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <button type="button" id="lockBtn" class="icon-btn icon-danger" aria-label="锁定退出" title="锁定退出">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </button>
             </div>
           </div>
         </header>
 
-        <!-- 手机端 3 等分分区条（零截断） -->
-        <nav id="mobileSecStrip" class="sec-strip" aria-label="分区快速跳转"></nav>
-
-        <!-- 紧凑答题工具条（手机默认 1 行，点「搜索」展开搜索框；桌面常驻 1 行） -->
-        <div class="qa-toolbar" role="region" aria-label="展开控制与搜索">
+        <!-- 合一极简图标控制栏（手机单行 30px，桌面吸顶单行；所有偏好仍直接外露） -->
+        <div class="qa-toolbar" role="region" aria-label="操作与显示设置">
           <div class="qa-toolbar-row">
-            <div class="seg" role="group" aria-label="展开与收起">
-              <button type="button" id="expandAllBtn" class="seg-btn">全展开</button>
-              <button type="button" id="collapseAllBtn" class="seg-btn">全收起</button>
+            <div class="tb-left">
+              <div class="seg" role="group" aria-label="展开与收起">
+                <button type="button" id="expandAllBtn" class="seg-btn icon-seg" aria-label="全部展开" title="全部展开">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
+                </button>
+                <button type="button" id="collapseAllBtn" class="seg-btn icon-seg" aria-label="全部收起" title="全部收起">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/></svg>
+                </button>
+              </div>
+              <button type="button" id="filterUnmasteredBtn" class="chip-btn filter-btn" aria-pressed="false" aria-label="仅看未掌握" title="仅看未掌握">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                <span id="unmasteredNum">0</span>
+              </button>
+              <button type="button" id="searchToggleBtn" class="icon-btn search-toggle-btn" aria-expanded="false" aria-controls="searchRow" aria-label="搜索" title="搜索题干或答案">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </button>
             </div>
-            <button type="button" id="filterUnmasteredBtn" class="chip-btn" aria-pressed="false">未掌握 0</button>
-            <button type="button" id="searchToggleBtn" class="chip-btn search-toggle-btn" aria-expanded="false" aria-controls="searchRow">搜索</button>
+
             <div id="searchRow" class="search-row">
               <input id="searchInput" type="search" placeholder="搜索题干或答案…" aria-label="搜索题干或答案">
-              <button type="button" id="searchNextBtn" class="btn btn-sm">下一条</button>
+              <button type="button" id="searchNextBtn" class="chip-btn">下一条</button>
               <span id="searchStatus" class="search-status" aria-live="polite"></span>
+            </div>
+
+            <div class="tb-right">
+              <div class="seg" role="group" aria-label="主题模式">
+                <button type="button" class="seg-btn icon-seg" data-theme-opt="light" aria-pressed="false" aria-label="浅色模式" title="浅色模式">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" class="seg-btn icon-seg" data-theme-opt="dark" aria-pressed="false" aria-label="深色模式" title="深色模式">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                </button>
+                <button type="button" class="seg-btn icon-seg" data-theme-opt="system" aria-pressed="true" aria-label="跟随系统" title="跟随系统">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>
+                </button>
+              </div>
+              <div class="seg" role="group" aria-label="字号大小">
+                <button type="button" class="seg-btn font-seg" data-font-opt="sm" aria-pressed="false" aria-label="小字号" title="小字号">小</button>
+                <button type="button" class="seg-btn font-seg" data-font-opt="md" aria-pressed="true" aria-label="标准字号" title="标准字号">标</button>
+                <button type="button" class="seg-btn font-seg" data-font-opt="lg" aria-pressed="false" aria-label="大字号" title="大字号">大</button>
+                <button type="button" class="seg-btn font-seg" data-font-opt="xl" aria-pressed="false" aria-label="特大字号" title="特大字号">特</button>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- 手机端极简 3 等分分区条（28px 高，零截断） -->
+        <nav id="mobileSecStrip" class="sec-strip" aria-label="分区快速跳转"></nav>
+
         <main id="mainContent" class="content-area" tabindex="-1"></main>
 
         <footer class="page-footer">
+          <p id="footerEyebrow"></p>
           <p id="footerMeta"></p>
           <p>本机存储说明：勾选「已掌握」、备注、主题和字号只保存在这台设备的这个浏览器里，不同步给其他人。</p>
           <p>安全提示：静态页面存放在公开仓库中，内容通过口令加密为密文包，页面内不留明文与口令。本页已设置 <code>noindex, nofollow</code> 降低被搜索引擎收录的可能。</p>
@@ -141,11 +161,20 @@
       </div>
     </div>
 
-    <!-- 手机端底部固定导航 -->
+    <!-- 手机端底部紧凑导航（34px 矮按键） -->
     <nav class="mobile-bottom-nav" aria-label="手机端快捷操作">
-      <button type="button" id="mobileTocBtn" class="mnav-btn">目录</button>
-      <button type="button" id="mobileToggleAllBtn" class="mnav-btn">全展开</button>
-      <button type="button" id="mobileTopBtn" class="mnav-btn">回顶部</button>
+      <button type="button" id="mobileTocBtn" class="mnav-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>目录</span>
+      </button>
+      <button type="button" id="mobileToggleAllBtn" class="mnav-btn">
+        <svg id="mobileToggleIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
+        <span id="mobileToggleText">全展</span>
+      </button>
+      <button type="button" id="mobileTopBtn" class="mnav-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+        <span>顶部</span>
+      </button>
     </nav>
   </div>
 

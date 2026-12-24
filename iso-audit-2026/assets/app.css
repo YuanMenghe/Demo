@@ -319,7 +319,7 @@ mark {
 .layout {
   width: min(80rem, 100%);
   margin: 0 auto;
-  padding: 0 1rem calc(5.5rem + env(safe-area-inset-bottom));
+  padding: 0 0.75rem calc(4.2rem + env(safe-area-inset-bottom));
 }
 
 .sidebar {
@@ -333,36 +333,23 @@ mark {
   margin: 0 auto;
 }
 
-/* ── 页头与紧凑分段式工具条 ── */
+/* ── 极简单行页头（约 34px）+ 30px 矮图标工具条 ── */
 .page-head {
-  padding: 0.7rem 0 0.55rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.eyebrow {
-  margin: 0 0 0.15rem;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
-  color: var(--accent);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 0.48rem 0 0.35rem;
 }
 
 .title-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 30px;
 }
 
 .page-head h1 {
   margin: 0;
   min-width: 0;
   font-family: var(--serif);
-  font-size: clamp(1.25rem, 4.6vw, 1.65rem);
+  font-size: clamp(1.06rem, 4.3vw, 1.45rem);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -371,31 +358,59 @@ mark {
 
 .head-badge {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
-  padding: 0.28rem 0.5rem;
+  padding: 0.22rem 0.42rem;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   white-space: nowrap;
 }
 
-/* 控件字号固定 px，避免 xl 正文缩放撑破多行 */
-.tools {
-  display: flex;
-  flex-wrap: wrap;
+.head-icons {
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.55rem;
-  font-size: 13px;
+  gap: 0.25rem;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* 顶部工具按键统一压矮为 30px，字号固定不受正文 xl 影响 */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.icon-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.icon-danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .seg {
   display: inline-flex;
   align-items: stretch;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 7px;
   overflow: hidden;
   background: var(--card);
   flex: 0 0 auto;
@@ -405,14 +420,15 @@ mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 0.5rem;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 0.44rem;
   border: 0;
   border-right: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -430,26 +446,28 @@ mark {
   color: var(--on-accent);
   font-weight: 600;
 }
-
-.tool-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-left: auto;
-  flex: 0 0 auto;
+.icon-seg {
+  width: 27px;
+  padding: 0;
+}
+.font-seg {
+  width: 24px;
+  padding: 0;
 }
 
 .chip-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 0.56rem;
+  gap: 0.22rem;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 0.48rem;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 7px;
   background: var(--card);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -465,72 +483,42 @@ mark {
   color: var(--on-accent);
   font-weight: 600;
 }
-.chip-danger {
-  color: var(--danger);
-}
-.chip-danger:hover {
-  border-color: var(--danger);
-  color: var(--danger);
+.filter-btn {
+  font-variant-numeric: tabular-nums;
 }
 
-/* ── 手机端 3 等分分区条（不截断） ── */
-.sec-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
-  padding: 0.45rem 0 0;
-}
-.sec-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 0.3rem;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.sec-pill[aria-current="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-/* ── 紧凑答题工具条（手机默认 1 行，点「搜索」展开；桌面常驻 1 行） ── */
+/* ── 合一极简图标控制栏（手机单行 30px；桌面吸顶单行） ── */
 .qa-toolbar {
   position: static;
-  margin: 0.45rem 0 0.65rem;
-  padding: 0.32rem;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 13px;
+  margin: 0 0 0.38rem;
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
 }
 
 .qa-toolbar-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.32rem;
+  justify-content: space-between;
+  gap: 0.28rem;
 }
 
-.search-toggle-btn {
-  margin-left: auto;
+.tb-left,
+.tb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex: 0 0 auto;
 }
 
 .search-row {
   display: none;
+  order: 3;
   width: 100%;
   align-items: center;
-  gap: 0.35rem;
-  padding-top: 0.32rem;
+  gap: 0.3rem;
+  padding-top: 0.28rem;
 }
 .qa-toolbar.is-search-open .search-row {
   display: flex;
@@ -539,50 +527,80 @@ mark {
 .search-row input[type="search"] {
   flex: 1 1 8rem;
   min-width: 0;
-  min-height: 44px;
-  padding: 0.3rem 0.65rem;
+  height: 32px;
+  min-height: 32px;
+  padding: 0.2rem 0.6rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--card);
+  font-size: 16px;
 }
 
 .search-status {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
 }
 
-/* ── 章节与题卡 ── */
+/* ── 手机端极简 3 等分分区条（28px 高，类似分段标签） ── */
+.sec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+  margin: 0 0 0.55rem;
+}
+.sec-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 0.25rem;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sec-pill:last-child {
+  border-right: 0;
+}
+.sec-pill[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── 章节与题卡（正文卡片保持宽大易点） ── */
 .qa-section {
-  margin-top: 1.35rem;
-  scroll-margin-top: 5.2rem;
+  margin-top: 1.1rem;
+  scroll-margin-top: 4rem;
 }
 .qa-section:first-child {
-  margin-top: 0.2rem;
+  margin-top: 0;
 }
 
 .sec-head {
-  margin-bottom: 0.55rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 2px solid var(--accent);
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.22rem;
+  border-bottom: 1.5px solid var(--accent);
 }
 .sec-head h2 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.18rem;
+  font-size: 1.05rem;
   line-height: 1.25;
-}
-.sec-desc {
-  margin: 0.16rem 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.35;
 }
 
 .qa-list {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.55rem;
 }
 
 .qa-card {
@@ -605,8 +623,8 @@ mark {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.95rem 1rem;
+  gap: 0.32rem;
+  padding: 0.68rem 0.85rem;
   border: 0;
   background: transparent;
   text-align: left;
@@ -893,7 +911,7 @@ mark {
   margin: 0.3rem 0;
 }
 
-/* ── 手机端底部固定导航 ── */
+/* ── 手机端底部紧凑导航（34px 矮按键） ── */
 .mobile-bottom-nav {
   position: fixed;
   left: 0;
@@ -902,19 +920,24 @@ mark {
   z-index: 40;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
-  padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem calc(0.32rem + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--card) 94%, transparent);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--line);
 }
 .mnav-btn {
-  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 34px;
+  min-height: 34px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--bg);
   color: var(--ink);
-  font-size: 0.86rem;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1064,28 +1087,41 @@ dialog::backdrop {
     position: sticky;
     top: 0;
     z-index: 30;
-    margin: 0.7rem 0 0.9rem;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.35rem 0.45rem;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
     box-shadow: var(--shadow);
   }
   .qa-toolbar-row {
     flex-wrap: nowrap;
+    gap: 0.45rem;
   }
   .search-toggle-btn {
     display: none;
   }
   .search-row {
     display: flex;
+    order: 0;
     width: auto;
     flex: 1 1 14rem;
-    margin-left: auto;
     padding-top: 0;
   }
   .search-row input[type="search"] {
     flex: 1 1 auto;
+    font-size: 13px;
   }
   .qa-section,
   .qa-card {
-    scroll-margin-top: 4.8rem;
+    scroll-margin-top: 3.6rem;
+  }
+  .sidebar-sub {
+    margin: 0.15rem 0 0;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
   }
   .layout {
     display: grid;
@@ -1134,30 +1170,7 @@ dialog::backdrop {
     bottom: 1.5rem;
   }
   .page-head h1 {
-    font-size: 1.75rem;
-  }
-}
-
-/* 极窄手机微调：让分段按钮组尽可能在 390px 内压到 1 行 */
-@media (max-width: 440px) {
-  .tools {
-    gap: 0.25rem;
-  }
-  .seg-btn {
-    padding: 0 0.38rem;
-    font-size: 12px;
-  }
-  .chip-btn {
-    padding: 0 0.44rem;
-    font-size: 12px;
-  }
-  .qa-toolbar-row .seg-btn {
-    padding: 0 0.5rem;
-    font-size: 13px;
-  }
-  .qa-toolbar-row .chip-btn {
-    padding: 0 0.55rem;
-    font-size: 13px;
+    font-size: 1.5rem;
   }
 }
 

@@ -21,6 +21,10 @@
   var app = $('app'), mainContent = $('mainContent'), desktopToc = $('desktopToc'),
       mobileSecStrip = $('mobileSecStrip'), mobileTocBody = $('mobileTocBody'),
       sidebarStats = $('sidebarStats'),
+      sidebarSub = $('sidebarSub'),
+      unmasteredNum = $('unmasteredNum'),
+      mobileToggleText = $('mobileToggleText'),
+      mobileToggleIcon = $('mobileToggleIcon'),
       qaToolbar = document.querySelector('.qa-toolbar'),
       searchToggleBtn = $('searchToggleBtn'),
       searchInput = $('searchInput'), searchNextBtn = $('searchNextBtn'), searchStatus = $('searchStatus'),
@@ -278,10 +282,16 @@
     var openCount = getOpenCount();
     var remaining = total - mastered;
     var summary = '已展开 ' + openCount + '/' + total + ' · 已掌握 ' + mastered + '/' + total;
-    filterUnmasteredBtn.textContent = onlyUnmastered ? ('未掌握 ' + remaining + ' ✓') : ('未掌握 ' + remaining);
+    if (unmasteredNum) unmasteredNum.textContent = String(remaining);
     filterUnmasteredBtn.setAttribute('title', summary + '（点击筛选未掌握题）');
     sidebarStats.textContent = '已掌握 ' + mastered + ' / ' + total + ' 题';
-    mobileToggleAllBtn.textContent = openCount === total ? '全收起' : '全展开';
+    var allOpen = openCount === total && total > 0;
+    if (mobileToggleText) mobileToggleText.textContent = allOpen ? '全收' : '全展';
+    if (mobileToggleIcon) {
+      mobileToggleIcon.innerHTML = allOpen
+        ? '<path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/>'
+        : '<path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>';
+    }
 
     // Sync TOC completion dots
     document.querySelectorAll('.toc-sub-link[data-item-id]').forEach(function (a) {
@@ -351,12 +361,15 @@
     payload = data;
     allItems = data.sections.flatMap(function (s) { return s.items; });
     document.title = data.meta.title;
-    $('pageEyebrow').textContent = data.meta.eyebrow;
     $('pageTitle').textContent = data.meta.title;
+    if (sidebarSub) sidebarSub.textContent = data.meta.eyebrow || '';
+    var footerEyebrow = $('footerEyebrow');
+    if (footerEyebrow) footerEyebrow.textContent = data.meta.eyebrow || '';
     var headBadge = $('headBadge');
     if (headBadge) {
       if (data.meta.badge) {
-        headBadge.textContent = data.meta.badge;
+        headBadge.textContent = window.innerWidth < 600 ? (allItems.length + '题') : data.meta.badge;
+        headBadge.title = data.meta.badge;
         headBadge.hidden = false;
       } else {
         headBadge.hidden = true;
@@ -369,7 +382,7 @@
 
     // Mobile 3-column section strip
     mobileSecStrip.innerHTML = data.sections.map(function (sec, idx) {
-      return '<a class="sec-pill" href="#' + escHtml(sec.id) + '" data-sec-id="' + escHtml(sec.id) + '"' + (idx === 0 ? ' aria-current="true"' : '') + '>' + escHtml(sec.shortTitle) + ' · ' + sec.items.length + '</a>';
+      return '<a class="sec-pill" href="#' + escHtml(sec.id) + '" data-sec-id="' + escHtml(sec.id) + '"' + (idx === 0 ? ' aria-current="true"' : '') + '>' + escHtml(sec.shortTitle) + ' ' + sec.items.length + '</a>';
     }).join('');
 
     // Desktop & mobile TOC
@@ -381,7 +394,7 @@
     var out = '';
     data.sections.forEach(function (sec) {
       out += '<section id="' + escHtml(sec.id) + '" class="qa-section">';
-      out += '<div class="sec-head"><h2>' + escHtml(sec.title) + '</h2><p class="sec-desc">' + escHtml(sec.desc) + '</p></div>';
+      out += '<div class="sec-head"><h2>' + escHtml(sec.title) + '</h2></div>';
       out += '<div class="qa-list">';
       sec.items.forEach(function (it) {
         var mastered = checks.has(it.id);
