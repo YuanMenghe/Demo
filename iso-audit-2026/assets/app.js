@@ -232,11 +232,29 @@
             { name: 'AES-GCM', iv: b64ToBytes(env.iv), tagLength: 128 },
             key,
             packed
-          );
+          ).catch(function () {
+            var e = new Error('BAD_PASSWORD');
+            e.code = 'BAD_PASSWORD';
+            throw e;
+          });
         })
         .then(function (buf) {
           return JSON.parse(new TextDecoder().decode(buf));
         });
+    });
+  }
+
+  function decryptWithTrimFallback(rawPw) {
+    return decryptPayload(rawPw).then(function (data) {
+      return { data: data, usedPw: rawPw };
+    }).catch(function (err) {
+      var trimmed = rawPw.trim();
+      if (err && err.code === 'BAD_PASSWORD' && trimmed && trimmed !== rawPw) {
+        return decryptPayload(trimmed).then(function (data) {
+          return { data: data, usedPw: trimmed };
+        });
+      }
+      throw err;
     });
   }
 
@@ -283,8 +301,8 @@
     var remaining = total - mastered;
     var summary = '已展开 ' + openCount + '/' + total + ' · 已掌握 ' + mastered + '/' + total;
     if (unmasteredNum) unmasteredNum.textContent = String(remaining);
-    filterUnmasteredBtn.setAttribute('title', summary + '（点击筛选未掌握题）');
-    sidebarStats.textContent = '已掌握 ' + mastered + ' / ' + total + ' 题';
+    if (filterUnmasteredBtn) filterUnmasteredBtn.setAttribute('title', summary + '（点击筛选未掌握题）');
+    if (sidebarStats) sidebarStats.textContent = '已掌握 ' + mastered + ' / ' + total + ' 题';
     var allOpen = openCount === total && total > 0;
     if (mobileToggleText) mobileToggleText.textContent = allOpen ? '全收' : '全展';
     if (mobileToggleIcon) {
@@ -361,7 +379,8 @@
     payload = data;
     allItems = data.sections.flatMap(function (s) { return s.items; });
     document.title = data.meta.title;
-    $('pageTitle').textContent = data.meta.title;
+    var pageTitleEl = $('pageTitle');
+    if (pageTitleEl) pageTitleEl.textContent = data.meta.title;
     if (sidebarSub) sidebarSub.textContent = data.meta.eyebrow || '';
     var footerEyebrow = $('footerEyebrow');
     if (footerEyebrow) footerEyebrow.textContent = data.meta.eyebrow || '';
@@ -375,7 +394,8 @@
         headBadge.hidden = true;
       }
     }
-    $('footerMeta').textContent = '整理日期：' + data.meta.updatedAt + ' · 共 ' + data.sections.length + ' 个分区、' + allItems.length + ' 道题。';
+    var footerMetaEl = $('footerMeta');
+    if (footerMetaEl) footerMetaEl.textContent = '整理日期：' + data.meta.updatedAt + ' · 共 ' + data.sections.length + ' 个分区、' + allItems.length + ' 道题。';
 
     var checks = readChecks();
     var notes = readNotes();
@@ -821,21 +841,23 @@
     gateSubmit.textContent = '正在解密…';
     gateMsg.textContent = '';
 
-    decryptPayload(pw).then(function (data) {
+    decryptWithTrimFallback(pw).then(function (res) {
       tries = 0;
       if (rememberBox.checked) {
-        lsSet(KEY_AUTH, pw);
+        lsSet(KEY_AUTH, res.usedPw);
         ssDel(KEY_AUTH);
       } else {
-        ssSet(KEY_AUTH, pw);
+        ssSet(KEY_AUTH, res.usedPw);
         lsDel(KEY_AUTH);
       }
-      renderApp(data);
+      try {
+        renderApp(res.data);
+      } catch (renderErr) {
+        console.error('renderApp failed:', renderErr);
+        gateMsg.textContent = '口令正确，但页面缓存未同步，请强制刷新页面后重试。';
+      }
     }).catch(function (err) {
-      var msg = (err && err.message) ? err.message : '';
-      if (msg.indexOf('HTTP') !== -1 || msg.indexOf('不支持') !== -1) {
-        gateMsg.textContent = msg;
-      } else {
+      if (err && err.code === 'BAD_PASSWORD') {
         tries++;
         if (tries >= MAX_TRIES) {
           lockedUntil = Date.now() + LOCK_MS;
@@ -844,8 +866,11 @@
         } else {
           gateMsg.textContent = '口令不正确（剩余 ' + (MAX_TRIES - tries) + ' 次尝试）。';
         }
+        pwInput.select();
+      } else {
+        var msg = (err && err.message) ? err.message : '加载或解密时出现异常，请刷新重试。';
+        gateMsg.textContent = msg;
       }
-      pwInput.select();
     }).finally(function () {
       gateSubmit.disabled = false;
       gateSubmit.textContent = '解密并进入';
@@ -856,12 +881,21 @@
   var saved = getStoredPw();
   if (saved) {
     gateMsg.textContent = '正在使用本机保存的口令解密…';
-    decryptPayload(saved).then(function (data) {
+    decryptWithTrimFallback(saved).then(function (res) {
       gateMsg.textContent = '';
-      renderApp(data);
-    }).catch(function () {
-      clearAuth();
-      gateMsg.textContent = '本机保存的口令已失效，请重新输入。';
+      try {
+        renderApp(res.data);
+      } catch (renderErr) {
+        console.error('renderApp failed:', renderErr);
+        gateMsg.textContent = '口令已验证，但页面缓存未同步，请强制刷新页面后重试。';
+      }
+    }).catch(function (err) {
+      if (err && err.code === 'BAD_PASSWORD') {
+        clearAuth();
+        gateMsg.textContent = '本机保存的口令已失效，请重新输入。';
+      } else {
+        gateMsg.textContent = (err && err.message) ? err.message : '加载失败，请刷新重试。';
+      }
     });
   }
 })();
