@@ -84,50 +84,50 @@
       <div class="main-col">
         <header class="page-head">
           <p id="pageEyebrow" class="eyebrow"></p>
-          <h1 id="pageTitle"></h1>
-          <p id="pageSubtitle" class="page-sub"></p>
-          <p id="auditHint" class="audit-hint" hidden></p>
+          <div class="title-row">
+            <h1 id="pageTitle"></h1>
+            <span id="headBadge" class="head-badge" hidden></span>
+          </div>
 
-          <!-- 直接露出的显示偏好与本机工具条 -->
+          <!-- 紧凑分段式显示设置与本机工具条（直接外露，控件字号不受正文 xl 撑爆） -->
           <div class="tools" role="group" aria-label="显示设置与本机管理">
-            <div class="tool-group" role="group" aria-label="主题模式">
-              <span class="tool-label">主题</span>
-              <button type="button" class="chip-btn" data-theme-opt="light" aria-pressed="false">浅色</button>
-              <button type="button" class="chip-btn" data-theme-opt="dark" aria-pressed="false">深色</button>
-              <button type="button" class="chip-btn" data-theme-opt="system" aria-pressed="true">跟随系统</button>
+            <div class="seg" role="group" aria-label="主题模式">
+              <button type="button" class="seg-btn" data-theme-opt="light" aria-pressed="false">浅色</button>
+              <button type="button" class="seg-btn" data-theme-opt="dark" aria-pressed="false">深色</button>
+              <button type="button" class="seg-btn" data-theme-opt="system" aria-pressed="true">自动</button>
             </div>
 
-            <div class="tool-group" role="group" aria-label="字号大小">
-              <span class="tool-label">字号</span>
-              <button type="button" class="chip-btn" data-font-opt="sm" aria-pressed="false">小</button>
-              <button type="button" class="chip-btn" data-font-opt="md" aria-pressed="true">标准</button>
-              <button type="button" class="chip-btn" data-font-opt="lg" aria-pressed="false">大</button>
-              <button type="button" class="chip-btn" data-font-opt="xl" aria-pressed="false">特大</button>
+            <div class="seg" role="group" aria-label="字号大小">
+              <button type="button" class="seg-btn" data-font-opt="sm" aria-pressed="false">小</button>
+              <button type="button" class="seg-btn" data-font-opt="md" aria-pressed="true">标准</button>
+              <button type="button" class="seg-btn" data-font-opt="lg" aria-pressed="false">大</button>
+              <button type="button" class="seg-btn" data-font-opt="xl" aria-pressed="false">特大</button>
             </div>
 
-            <div class="tool-group tool-actions">
-              <button type="button" id="clearLocalBtn" class="chip-btn">清除本机修改</button>
-              <button type="button" id="lockBtn" class="chip-btn chip-danger">锁定退出</button>
+            <div class="tool-actions">
+              <button type="button" id="clearLocalBtn" class="chip-btn" aria-label="清除本机修改" title="清除本机修改">清除</button>
+              <button type="button" id="lockBtn" class="chip-btn chip-danger" aria-label="锁定退出" title="锁定退出">锁定</button>
             </div>
           </div>
-          <p class="local-hint">勾选「已掌握」、备注、主题和字号只保存在这台设备的这个浏览器里，不同步给其他人。</p>
         </header>
 
-        <!-- 手机端横向章节快捷条 -->
+        <!-- 手机端 3 等分分区条（零截断） -->
         <nav id="mobileSecStrip" class="sec-strip" aria-label="分区快速跳转"></nav>
 
-        <!-- 吸顶答题控制条 -->
+        <!-- 紧凑答题工具条（手机默认 1 行，点「搜索」展开搜索框；桌面常驻 1 行） -->
         <div class="qa-toolbar" role="region" aria-label="展开控制与搜索">
           <div class="qa-toolbar-row">
-            <button type="button" id="expandAllBtn" class="btn btn-sm">全部展开</button>
-            <button type="button" id="collapseAllBtn" class="btn btn-sm">全部收起</button>
-            <button type="button" id="filterUnmasteredBtn" class="btn btn-sm" aria-pressed="false">仅看未掌握</button>
-            <span id="statusCounts" class="toolbar-status" aria-live="polite"></span>
-          </div>
-          <div class="search-row">
-            <input id="searchInput" type="search" placeholder="搜索题干或答案关键词…" aria-label="搜索题干或答案">
-            <button type="button" id="searchNextBtn" class="btn btn-sm">下一条</button>
-            <span id="searchStatus" class="search-status" aria-live="polite"></span>
+            <div class="seg" role="group" aria-label="展开与收起">
+              <button type="button" id="expandAllBtn" class="seg-btn">全展开</button>
+              <button type="button" id="collapseAllBtn" class="seg-btn">全收起</button>
+            </div>
+            <button type="button" id="filterUnmasteredBtn" class="chip-btn" aria-pressed="false">未掌握 0</button>
+            <button type="button" id="searchToggleBtn" class="chip-btn search-toggle-btn" aria-expanded="false" aria-controls="searchRow">搜索</button>
+            <div id="searchRow" class="search-row">
+              <input id="searchInput" type="search" placeholder="搜索题干或答案…" aria-label="搜索题干或答案">
+              <button type="button" id="searchNextBtn" class="btn btn-sm">下一条</button>
+              <span id="searchStatus" class="search-status" aria-live="polite"></span>
+            </div>
           </div>
         </div>
 
@@ -135,6 +135,7 @@
 
         <footer class="page-footer">
           <p id="footerMeta"></p>
+          <p>本机存储说明：勾选「已掌握」、备注、主题和字号只保存在这台设备的这个浏览器里，不同步给其他人。</p>
           <p>安全提示：静态页面存放在公开仓库中，内容通过口令加密为密文包，页面内不留明文与口令。本页已设置 <code>noindex, nofollow</code> 降低被搜索引擎收录的可能。</p>
         </footer>
       </div>

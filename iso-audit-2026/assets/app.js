@@ -20,7 +20,9 @@
       rememberBox = $('rememberBox'), gateSubmit = $('gateSubmit'), gateMsg = $('gateMsg');
   var app = $('app'), mainContent = $('mainContent'), desktopToc = $('desktopToc'),
       mobileSecStrip = $('mobileSecStrip'), mobileTocBody = $('mobileTocBody'),
-      sidebarStats = $('sidebarStats'), statusCounts = $('statusCounts'),
+      sidebarStats = $('sidebarStats'),
+      qaToolbar = document.querySelector('.qa-toolbar'),
+      searchToggleBtn = $('searchToggleBtn'),
       searchInput = $('searchInput'), searchNextBtn = $('searchNextBtn'), searchStatus = $('searchStatus'),
       expandAllBtn = $('expandAllBtn'), collapseAllBtn = $('collapseAllBtn'),
       filterUnmasteredBtn = $('filterUnmasteredBtn'), clearLocalBtn = $('clearLocalBtn'),
@@ -274,7 +276,10 @@
     var mastered = 0;
     allItems.forEach(function (it) { if (checks.has(it.id)) mastered++; });
     var openCount = getOpenCount();
-    statusCounts.textContent = '已展开 ' + openCount + '/' + total + ' · 已掌握 ' + mastered + '/' + total;
+    var remaining = total - mastered;
+    var summary = '已展开 ' + openCount + '/' + total + ' · 已掌握 ' + mastered + '/' + total;
+    filterUnmasteredBtn.textContent = onlyUnmastered ? ('未掌握 ' + remaining + ' ✓') : ('未掌握 ' + remaining);
+    filterUnmasteredBtn.setAttribute('title', summary + '（点击筛选未掌握题）');
     sidebarStats.textContent = '已掌握 ' + mastered + ' / ' + total + ' 题';
     mobileToggleAllBtn.textContent = openCount === total ? '全收起' : '全展开';
 
@@ -348,19 +353,23 @@
     document.title = data.meta.title;
     $('pageEyebrow').textContent = data.meta.eyebrow;
     $('pageTitle').textContent = data.meta.title;
-    $('pageSubtitle').textContent = data.meta.subtitle;
-    if (data.meta.auditHint) {
-      $('auditHint').textContent = '审核安排参考：' + data.meta.auditHint;
-      $('auditHint').hidden = false;
+    var headBadge = $('headBadge');
+    if (headBadge) {
+      if (data.meta.badge) {
+        headBadge.textContent = data.meta.badge;
+        headBadge.hidden = false;
+      } else {
+        headBadge.hidden = true;
+      }
     }
     $('footerMeta').textContent = '整理日期：' + data.meta.updatedAt + ' · 共 ' + data.sections.length + ' 个分区、' + allItems.length + ' 道题。';
 
     var checks = readChecks();
     var notes = readNotes();
 
-    // Mobile section strip
+    // Mobile 3-column section strip
     mobileSecStrip.innerHTML = data.sections.map(function (sec, idx) {
-      return '<a class="sec-pill" href="#' + escHtml(sec.id) + '" data-sec-id="' + escHtml(sec.id) + '"' + (idx === 0 ? ' aria-current="true"' : '') + '>' + escHtml(sec.shortTitle) + ' · ' + sec.items.length + '题</a>';
+      return '<a class="sec-pill" href="#' + escHtml(sec.id) + '" data-sec-id="' + escHtml(sec.id) + '"' + (idx === 0 ? ' aria-current="true"' : '') + '>' + escHtml(sec.shortTitle) + ' · ' + sec.items.length + '</a>';
     }).join('');
 
     // Desktop & mobile TOC
@@ -564,6 +573,24 @@
     applyFilter();
   });
 
+  if (searchToggleBtn && qaToolbar) {
+    searchToggleBtn.addEventListener('click', function () {
+      var opening = !qaToolbar.classList.contains('is-search-open');
+      if (!opening && searchInput.value.trim()) {
+        searchInput.value = '';
+        clearSearchHit();
+        searchStatus.textContent = '';
+        searchHits = [];
+        searchIdx = -1;
+        lastSearchTerm = '';
+      }
+      qaToolbar.classList.toggle('is-search-open', opening);
+      searchToggleBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      searchToggleBtn.setAttribute('aria-pressed', opening ? 'true' : 'false');
+      if (opening) searchInput.focus();
+    });
+  }
+
   /* ── 页内搜索（跳转到下一条并自动展开，不隐藏其他题） ── */
   function clearSearchHit() {
     mainContent.querySelectorAll('.is-search-hit').forEach(function (el) {
@@ -606,6 +633,13 @@
     var targetId = searchHits[searchIdx];
     var card = document.getElementById(targetId);
     if (card) {
+      if (qaToolbar && window.innerWidth < 900) {
+        qaToolbar.classList.add('is-search-open');
+        if (searchToggleBtn) {
+          searchToggleBtn.setAttribute('aria-expanded', 'true');
+          searchToggleBtn.setAttribute('aria-pressed', 'true');
+        }
+      }
       if (card.hidden) {
         onlyUnmastered = false;
         filterUnmasteredBtn.setAttribute('aria-pressed', 'false');
