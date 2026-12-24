@@ -74,8 +74,9 @@
 | `shanghai-biz-202612` | **未列入 Hub**（行程随身页，仅直链：`/Demo/shanghai-biz-202612/`，密码保护） |
 | `deqing-annual-202612` | **未列入 Hub**（行程随身页，仅直链：`/Demo/deqing-annual-202612/`，多口令加密保护） |
 | `everest-etripamil-demo` | **未列入 Hub**（仅直链：`/Demo/everest-etripamil-demo/`，交互演示原型） |
+| `iso-audit-2026` | **未列入 Hub**（应知应会汇总页，仅直链：`/Demo/iso-audit-2026/`，密码加密保护） |
 
-> `ex-partner-fugitive`、`ex-partner-london`、`madrid-esmo-2026`、`paoye-twenty-years`、`shanghai-biz-202612`、`deqing-annual-202612` 与 `everest-etripamil-demo` 有意不加入 Hub：只做静态拷贝，**不**追加导航卡片。
+> `ex-partner-fugitive`、`ex-partner-london`、`madrid-esmo-2026`、`paoye-twenty-years`、`shanghai-biz-202612`、`deqing-annual-202612`、`everest-etripamil-demo` 与 `iso-audit-2026` 有意不加入 Hub：只做静态拷贝，**不**追加导航卡片。
 > 维护方式见各自目录下的 `README.md`。
 
 ## 相关文件

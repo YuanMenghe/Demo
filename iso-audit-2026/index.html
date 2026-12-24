@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>应知应会汇总 · 访问验证</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b5e'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-size='13' font-family='sans-serif' font-weight='700' fill='%23ffffff'%3EQA%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var slug = "iso-audit-2026";
+      try {
+        var t = localStorage.getItem(slug + "-theme");
+        var metaCs = document.querySelector('meta[name="color-scheme"]');
+        var resolved = t;
+        if (t === "light" || t === "dark") {
+          if (metaCs) metaCs.content = t;
+        } else {
+          if (metaCs) metaCs.content = "light dark";
+          resolved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", (t === "light" || t === "dark") ? t : "system");
+        var f = localStorage.getItem(slug + "-font");
+        if (f !== "sm" && f !== "md" && f !== "lg" && f !== "xl") f = "md";
+        document.documentElement.setAttribute("data-font", f);
+        var metaTc = document.querySelector('meta[name="theme-color"]');
+        if (metaTc) metaTc.content = resolved === "dark" ? "#131719" : "#f5f3ee";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <a class="skip" href="#mainContent">跳到正文</a>
+
+  <!-- 访问验证门 -->
+  <section id="gate" class="gate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-badge" aria-hidden="true">加密页面</div>
+      <h1 id="gateTitle" class="gate-title">应知应会汇总</h1>
+      <p class="gate-sub">全部题目、答案、名单与导图均以 AES-256-GCM 加密存放，输入口令后仅在本机浏览器解密查看。</p>
+
+      <form id="gateForm" class="gate-form" novalidate>
+        <label for="pwInput" class="gate-label">访问口令</label>
+        <div class="pw-wrap">
+          <input id="pwInput" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" placeholder="请输入访问口令" required>
+          <button id="pwToggle" type="button" class="pw-eye" aria-label="显示口令" aria-pressed="false">显示</button>
+        </div>
+
+        <label class="remember-row">
+          <input id="rememberBox" type="checkbox" checked>
+          <span>在此设备记住解锁状态</span>
+        </label>
+
+        <button id="gateSubmit" type="submit" class="btn btn-primary gate-btn">解密并进入</button>
+        <p id="gateMsg" class="gate-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="gate-note">说明：本页不向服务器发送口令。若在公共设备打开，请取消勾选「记住解锁状态」，或进入后点击「锁定退出」。</p>
+    </div>
+  </section>
+
+  <!-- 解锁后主页面 -->
+  <div id="app" class="app-shell" hidden>
+    <div class="layout">
+      <!-- 桌面端左侧固定两级目录 -->
+      <aside id="sidebar" class="sidebar" aria-label="章节与题目目录">
+        <div class="sidebar-inner">
+          <div class="sidebar-head">
+            <p class="sidebar-eyebrow">目录导航</p>
+            <p id="sidebarStats" class="sidebar-stats">已掌握 0 / 0</p>
+          </div>
+          <nav id="desktopToc" class="toc-nav"></nav>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <div class="main-col">
+        <header class="page-head">
+          <p id="pageEyebrow" class="eyebrow"></p>
+          <h1 id="pageTitle"></h1>
+          <p id="pageSubtitle" class="page-sub"></p>
+          <p id="auditHint" class="audit-hint" hidden></p>
+
+          <!-- 直接露出的显示偏好与本机工具条 -->
+          <div class="tools" role="group" aria-label="显示设置与本机管理">
+            <div class="tool-group" role="group" aria-label="主题模式">
+              <span class="tool-label">主题</span>
+              <button type="button" class="chip-btn" data-theme-opt="light" aria-pressed="false">浅色</button>
+              <button type="button" class="chip-btn" data-theme-opt="dark" aria-pressed="false">深色</button>
+              <button type="button" class="chip-btn" data-theme-opt="system" aria-pressed="true">跟随系统</button>
+            </div>
+
+            <div class="tool-group" role="group" aria-label="字号大小">
+              <span class="tool-label">字号</span>
+              <button type="button" class="chip-btn" data-font-opt="sm" aria-pressed="false">小</button>
+              <button type="button" class="chip-btn" data-font-opt="md" aria-pressed="true">标准</button>
+              <button type="button" class="chip-btn" data-font-opt="lg" aria-pressed="false">大</button>
+              <button type="button" class="chip-btn" data-font-opt="xl" aria-pressed="false">特大</button>
+            </div>
+
+            <div class="tool-group tool-actions">
+              <button type="button" id="clearLocalBtn" class="chip-btn">清除本机修改</button>
+              <button type="button" id="lockBtn" class="chip-btn chip-danger">锁定退出</button>
+            </div>
+          </div>
+          <p class="local-hint">勾选「已掌握」、备注、主题和字号只保存在这台设备的这个浏览器里，不同步给其他人。</p>
+        </header>
+
+        <!-- 手机端横向章节快捷条 -->
+        <nav id="mobileSecStrip" class="sec-strip" aria-label="分区快速跳转"></nav>
+
+        <!-- 吸顶答题控制条 -->
+        <div class="qa-toolbar" role="region" aria-label="展开控制与搜索">
+          <div class="qa-toolbar-row">
+            <button type="button" id="expandAllBtn" class="btn btn-sm">全部展开</button>
+            <button type="button" id="collapseAllBtn" class="btn btn-sm">全部收起</button>
+            <button type="button" id="filterUnmasteredBtn" class="btn btn-sm" aria-pressed="false">仅看未掌握</button>
+            <span id="statusCounts" class="toolbar-status" aria-live="polite"></span>
+          </div>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="搜索题干或答案关键词…" aria-label="搜索题干或答案">
+            <button type="button" id="searchNextBtn" class="btn btn-sm">下一条</button>
+            <span id="searchStatus" class="search-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <main id="mainContent" class="content-area" tabindex="-1"></main>
+
+        <footer class="page-footer">
+          <p id="footerMeta"></p>
+          <p>安全提示：静态页面存放在公开仓库中，内容通过口令加密为密文包，页面内不留明文与口令。本页已设置 <code>noindex, nofollow</code> 降低被搜索引擎收录的可能。</p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- 手机端底部固定导航 -->
+    <nav class="mobile-bottom-nav" aria-label="手机端快捷操作">
+      <button type="button" id="mobileTocBtn" class="mnav-btn">目录</button>
+      <button type="button" id="mobileToggleAllBtn" class="mnav-btn">全展开</button>
+      <button type="button" id="mobileTopBtn" class="mnav-btn">回顶部</button>
+    </nav>
+  </div>
+
+  <!-- 手机端目录抽屉（原生 dialog + closedby） -->
+  <dialog id="tocDialog" class="sheet-dialog" closedby="any" aria-labelledby="tocDialogTitle">
+    <div class="dialog-head">
+      <h2 id="tocDialogTitle" class="dialog-title">目录导航</h2>
+      <button type="button" id="tocDialogClose" class="btn btn-sm">关闭</button>
+    </div>
+    <div id="mobileTocBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- 思维导图放大弹窗（原生 dialog + closedby） -->
+  <dialog id="mindmapDialog" class="map-dialog" closedby="any" aria-labelledby="mapDialogTitle">
+    <div class="dialog-head">
+      <h2 id="mapDialogTitle" class="dialog-title">思维导图</h2>
+      <button type="button" id="mapDialogClose" class="btn btn-sm">关闭</button>
+    </div>
+    <div id="mapDialogBody" class="map-dialog-body"></div>
+    <p class="map-dialog-tip">提示：手机上可左右或上下滑动查看完整细节，点击空白处或按 Esc 键关闭。</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
