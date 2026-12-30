@@ -21,6 +21,34 @@ header{background:#faf8f1!important}
 #museumTools .tools,#museumTools .tabs{margin:10px 0}
 #museumTools #budget{font-size:14px;margin:6px 0 10px;color:#3d534b}
 #museumTools details{margin:10px 0 2px;background:#f8f6ee;padding:10px 12px;border-radius:6px}
+#hero a.notes-cta{background:transparent;color:#ffe6b5;border:1px solid #f0d7a6aa}
+.note-add{margin:10px 0 0;padding:8px 11px;border-left:3px solid var(--jade);background:#edf3ee;border-radius:0 6px 6px 0;font-size:14px;line-height:1.6}
+.note-add .jump-note{color:var(--jade);font-weight:600;white-space:nowrap}
+#noteControls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+#noteControls .tabs{margin:0}
+#onlyFacts{font-size:14px;padding:7px 13px;border:1px solid #9d6a3e;border-radius:5px;color:#7e431f;background:#fff8ed;font-weight:600}
+#onlyFacts[aria-pressed="true"]{background:#8f4c24;color:#fff;border-color:transparent}
+#noteList{display:grid;gap:16px}
+.noteCard{background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:16px 18px;scroll-margin-top:86px}
+.noteCard[hidden]{display:none}
+.noteHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e3e3d5}
+.noteTag{font-size:12px;font-weight:600;color:var(--tea);background:#f3ebde;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.noteHead h3{margin:0;font-size:21px;line-height:1.3;margin-right:auto}
+.noteSpeak{font-size:13px;padding:4px 10px;border:1px solid #a1afa1;border-radius:5px;color:var(--jade);background:#eef3f0;white-space:nowrap}
+.noteSpeak[aria-pressed="true"]{background:var(--jade);color:#fff;border-color:transparent}
+.noteBody{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.noteBody figure img{max-height:220px;object-fit:contain;background:#edece3}
+.noteBody figcaption{font-size:12px;padding:5px 0 0}
+.noteText p{margin:0 0 10px;font-size:15.5px;line-height:1.75}
+.factBox{margin-top:10px;padding:10px 13px;background:#f7f1e3;border-left:3px solid var(--tea);border-radius:0 6px 6px 0;font-size:14px;line-height:1.65}
+.factBox b{color:#86461f;display:block;margin-bottom:3px}
+.factBox p{margin:0;font-size:14px;line-height:1.65}
+#notes.facts-only .noteText>p{display:none}
+#notes.facts-only .factBox{background:#fff3db;border-left-width:4px}
+.noteFootCheck{margin-top:20px;padding:14px 18px;background:#e9efe8;border-radius:8px;border-left:3px solid var(--jade)}
+.noteFootCheck h3{margin:0 0 6px;font-size:18px}
+.noteFootCheck p{margin:0;font-size:15px;line-height:1.7}
+@media(max-width:740px){.noteBody{display:block}.noteBody figure{margin-bottom:10px}.noteBody figure img{max-height:200px}.noteCard{padding:13px 14px}.noteHead h3{font-size:19px}}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#faf8f1;border-top:1px solid var(--line);box-shadow:0 -4px 18px #183a3518}
 #dock[hidden]{display:none}
 #dock button{flex:1;min-height:38px;padding:5px 4px;border:1px solid #b5c3b6;border-radius:8px;background:#fffdf6;color:var(--ink);font:600 13px/1.2 "Microsoft YaHei",sans-serif;white-space:nowrap}
@@ -59,7 +87,7 @@ footer{padding-bottom:110px!important}
 <header><nav><a id="backTrip" href="../" title="返回行程页">← 行程</a><a class="brand" href="#hero">良渚漫游</a><div id="drawer"></div></nav><div id="progress"></div></header>
 <section id="hero"><img data-file="parkA.jpg" alt="良渚古城遗址公园水岸"><div class="wrap">
 <small>杭州 · 余杭　 /　距今约 5300—4300 年</small><h1>一粒稻，怎样<br>养起一座城？</h1><p>想象你撑着一船稻谷，正要驶进五千年前的良渚。谁种出了这些粮食？谁在城里等着你？又是谁，让这么多人愿意一起修坝、筑城？</p>
-<a href="#food">沿水入城　↓</a><a href="#museum">我已到馆</a></div></section>
+<a href="#food">沿水入城　↓</a><a href="#museum">我已到馆</a><a href="#notes" class="notes-cta">实地讲义</a></div></section>
 <article id="food" data-title="一粒稻"><div class="kicker">01　/　水乡泽国</div>
 <h2>找一找展柜里的黑色颗粒</h2>
 <div class="spread"><figure><img data-file="rice.png"><figcaption>池中寺遗址出土的炭化稻谷。点图可以放大。图源 · 良渚博物院</figcaption></figure>
@@ -117,21 +145,21 @@ footer{padding-bottom:110px!important}
 <div id="reader"><div class="tabs" id="rooms"><button data-index="0">一厅 · 水乡泽国</button><button data-index="4">二厅 · 文明圣地</button><button data-index="9">三厅 · 玉魂国魄</button></div>
 <div id="pieces"><button data-index="0">石犁</button><button data-index="1">炭化稻谷</button><button data-index="2">陶鼎与豆</button><button data-index="3">刻符陶罐</button><button data-index="4">古城沙盘</button><button data-index="5">草裹泥</button><button data-index="6">台地与石基</button><button data-index="7">反山墓地</button><button data-index="8">嵌玉漆器</button><button data-index="9">玉琮与玉璧</button><button data-index="10">玉钺</button><button data-index="11">神徽</button><button data-index="12">玉料与钻芯</button><button data-index="13">三叉形器与冠状器</button><button data-index="14">龙首纹镯与玉鸟</button><button data-index="15">回望反山</button></div>
 <section class="station" hidden><div class="kicker">01 / 16　石犁　·　<time data-min="5,4"></time></div><h3>两孔一刃，怎么装到木架上？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="05-stone-plow.jpg"><figcaption>双孔石犁</figcaption></figure></div><div><b>先看实物</b><p>顺着两个孔画一条中线。看看顶端、两侧斜边和底边，哪一处磨得薄？试用手势比出它向前走的方向。</p><b>再想一层</b><p>一件石器能保存几千年，跟它配合的木架和绳索更容易消失。孔位给复原留下了线索。把一根木杆沿中线贴上去，固定两处，比只固定一点更能限制转动。</p></div></div><details><summary>怎样知道它究竟是人拉还是牛拉？</summary><p>两孔讲的是怎样固定。要追到动力来源，还得找牵引装置、田里的足迹，或长期负重在动物骨骼上留下的痕迹。把这三类证据记住，等会儿看装柄的玉钺也用得上。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="05-stone-plow.jpg"><figcaption>双孔石犁</figcaption></figure></div><div><b>先看实物</b><p>顺着两个孔画一条中线。看看顶端、两侧斜边和底边，哪一处磨得薄？试用手势比出它向前走的方向。</p><b>再想一层</b><p>一件石器能保存几千年，跟它配合的木架和绳索更容易消失。孔位给复原留下了线索。把一根木杆沿中线贴上去，固定两处，比只固定一点更能限制转动。</p><p class="note-add"><b>现场讲解补充：</b>庄桥坟等出土分体组合石犁带超 1 米木犁底，刃部磨钝可单独换头；微痕研究还发现大量石镰呈现左手持握收割特征。<a href="#note-03" class="jump-note">看实地讲义 ↗</a></p></div></div><details><summary>怎样知道它究竟是人拉还是牛拉？</summary><p>两孔讲的是怎样固定。要追到动力来源，还得找牵引装置、田里的足迹，或长期负重在动物骨骼上留下的痕迹。把这三类证据记住，等会儿看装柄的玉钺也用得上。</p></details></section>
 <section class="station" hidden><div class="kicker">02 / 16　炭化稻谷　·　<time data-min="5,4"></time></div><h3>一粒米，怎样变成一座粮仓的证据？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="rice.png"><figcaption>池中寺炭化稻谷</figcaption></figure></div><div><b>先看实物</b><p>先找保留尖端和外壳轮廓的颗粒。再看展签写的是稻谷、稻米，还是稻壳。三个词分别让人想到收获、脱壳和加工。</p><b>再想一层</b><p>谷物受热后，在供氧有限的地方可能炭化，外形却保留下来。考古人员还要记录它铺了多大一片、堆得多厚，周围有什么建筑。只看玻璃柜里这一捧，你会严重低估当时的储量。</p></div></div><details><summary>如果是普通人家做饭烧焦的呢？</summary><p>先比规模，再比位置。灶旁零星几粒和成片厚积的稻谷，指向的活动不同。到第二厅找到池中寺的位置，再考虑船到哪里卸货更省力。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="rice.png"><figcaption>池中寺炭化稻谷</figcaption></figure></div><div><b>先看实物</b><p>先找保留尖端和外壳轮廓的颗粒。再看展签写的是稻谷、稻米，还是稻壳。三个词分别让人想到收获、脱壳和加工。</p><b>再想一层</b><p>谷物受热后，在供氧有限的地方可能炭化，外形却保留下来。考古人员还要记录它铺了多大一片、堆得多厚，周围有什么建筑。只看玻璃柜里这一捧，你会严重低估当时的储量。</p><p class="note-add"><b>现场讲解补充：</b>判别人工驯化看水稻小穗轴撕裂断口（不落粒），土壤扇形植硅体证规模稻作；先民肉食中家猪占 70%–80% 以上，另见斑鳖与悬钩子。<a href="#note-04" class="jump-note">看实地讲义 ↗</a></p></div></div><details><summary>如果是普通人家做饭烧焦的呢？</summary><p>先比规模，再比位置。灶旁零星几粒和成片厚积的稻谷，指向的活动不同。到第二厅找到池中寺的位置，再考虑船到哪里卸货更省力。</p></details></section>
 <section class="station" hidden><div class="kicker">03 / 16　陶鼎与豆　·　<time data-min="6,4"></time></div><h3>如果只剩一只脚，你认得出是哪种锅吗？</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="beihu.jpg"><figcaption>瓶窑北湖陶鼎</figcaption></figure><figure><img data-file="bean.png"><figcaption>竹节形把豆</figcaption></figure></div><div><b>先看实物</b><p>先用手遮住鼎腹，只看足向哪边伸展。再遮住豆盘，看柄是一根直筒，还是像竹节一样分段。</p><b>再想一层</b><p>鼎下三足把器腹架起来，底下有添柴生火的空间。豆用高柄托起浅盘，便于盛放和取食。前者可以找烟炱，后者可以看手持位置的磨光。器形提出用途，使用痕迹帮你检验。</p><button class="act" data-go="album#ding">对照鱼鳍形与侧扁足 ↗</button></div></div><details><summary>为什么考古报告连一片鼎足也画下来？</summary><p>锅腹常碎成轮廓相近的弧片，足的截面、外展角度和接合处却很有特点。再与同层的陶器组合比对，就有了判断年代的依据。下一站试试从线条认出人的动作。</p></details></section>
 <section class="station" hidden><div class="kicker">04 / 16　刻符陶罐　·　<time data-min="4,3"></time></div><h3>有人在罐子上留了一笔，想给谁看？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="03-inscribed-pottery.jpg"><figcaption>刻符陶器</figcaption></figure></div><div><b>先看实物</b><p>从口沿顺着肩部往下找刻线。用手指在空中描一遍，记下它出现一次还是绕器一周。现场可借展柜旁的线图辨认浅痕。</p><b>再想一层</b><p>庄桥坟有几道短线组成的简洁符号，葡萄畈宽把杯上则有像鳄鱼的图案。再想想上一站的竹节纹。单独的记号、描画物象的图案和重复装饰，可能面对不同的读者。</p></div></div><details><summary>假设这些线是某一家人的标记，怎样检验？</summary><p>去找同一住址的其他罐子，再看邻居家的。若同一处反复出现相同记号，而相邻住址各有自己的记号，家族标记的解释就更有说服力。若总在同一批器底出现，也要考虑作坊记号。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="03-inscribed-pottery.jpg"><figcaption>刻符陶器</figcaption></figure></div><div><b>先看实物</b><p>从口沿顺着肩部往下找刻线。用手指在空中描一遍，记下它出现一次还是绕器一周。现场可借展柜旁的线图辨认浅痕。</p><b>再想一层</b><p>庄桥坟有几道短线组成的简洁符号，葡萄畈宽把杯上则有像鳄鱼的图案。再想想上一站的竹节纹。单独的记号、描画物象的图案和重复装饰，可能面对不同的读者。</p><p class="note-add"><b>现场讲解补充：</b>《良渚文化刻画符号》共收录 554 件器物、656 个符号（含新发现逾 1000 个）；葡萄畈黑陶宽把杯外壁刻有扬子鳄（鼍龙）。<a href="#note-06" class="jump-note">看实地讲义 ↗</a></p></div></div><details><summary>假设这些线是某一家人的标记，怎样检验？</summary><p>去找同一住址的其他罐子，再看邻居家的。若同一处反复出现相同记号，而相邻住址各有自己的记号，家族标记的解释就更有说服力。若总在同一批器底出现，也要考虑作坊记号。</p></details></section>
 <section class="station" hidden><div class="kicker">05 / 16　古城沙盘　·　<time data-min="7,5"></time></div><h3>先找一船稻谷进城的路</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="07-city-model.jpg"><figcaption>展厅沙盘</figcaption></figure><figure><img data-file="level2.jpg"><figcaption>内外城方位</figcaption></figure></div><div><b>先看实物</b><p>先找指北标，再找中央大台地。手指从城外沿水路走，经过城墙开口，停在莫角山南面的池中寺。最后转向西北，找反山。</p><b>再想一层</b><p>试想稻谷在河岸卸船后每多搬一次，人力就多花一分。粮仓与河道相邻有什么好处？再看王陵与宫殿区之间的距离。前一个问题关乎运输，后一个问题关乎谁占据核心地段。</p><button class="act" data-go="map#site">看营建顺序 ↗</button></div></div><details><summary>沙盘最容易让人产生什么错觉？</summary><p>它把许多代人的建设成果放在同一刻。先用手挡住城墙，只留台地、水系和墓地，再让城墙出现。你会发现，先有中心、后来才围城，在空间上完全说得通。</p></details></section>
 <section class="station" hidden><div class="kicker">06 / 16　草裹泥　·　<time data-min="7,5"></time></div><h3>湿泥怎样在水边站稳？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="grass.png"><figcaption>草裹泥模拟</figcaption></figure><figure><img data-file="lake2017.jpg"><figcaption>研究复原的蓄水范围</figcaption></figure></div><div><b>先看实物</b><p>找一束草的走向，看草从哪里折回，又在哪里收紧。然后把视线移到水库图上，找最窄的山口。</p><b>再想一层</b><p>散泥下水容易散开，草束把一团泥约束起来，便于搬运、码放。小尺度上，一束草给泥土定形。大尺度上，山体围出库岸，人工填筑只要补住关键缺口。</p><button class="act" data-go="map#rain">比较谷口敞开与蓄水 ↗</button></div></div><details><summary>一束草还能告诉我们哪一年筑坝吗？</summary><p>草生长时间短，适合做碳十四测年。若草束原位埋在坝体的施工层里，测出的年代就接近那次填筑。再比较上、下层多份样品，有机会分出初建和加修。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="grass.png"><figcaption>草裹泥模拟</figcaption></figure><figure><img data-file="lake2017.jpg"><figcaption>研究复原的蓄水范围</figcaption></figure></div><div><b>先看实物</b><p>找一束草的走向，看草从哪里折回，又在哪里收紧。然后把视线移到水库图上，找最窄的山口。</p><b>再想一层</b><p>散泥下水容易散开，草束把一团泥约束起来，便于搬运、码放。小尺度上，一束草给泥土定形。大尺度上，山体围出库岸，人工填筑只要补住关键缺口。</p><p class="note-add"><b>现场讲解补充：</b>水坝除拦蓄山洪外，蓄水成库后还可浮运山林木石；钟家港古河道出土最长 17.2 米带「牛鼻穿」的巨木构件。<a href="#note-08" class="jump-note">看实地讲义 ↗</a></p><button class="act" data-go="map#rain">比较谷口敞开与蓄水 ↗</button></div></div><details><summary>一束草还能告诉我们哪一年筑坝吗？</summary><p>草生长时间短，适合做碳十四测年。若草束原位埋在坝体的施工层里，测出的年代就接近那次填筑。再比较上、下层多份样品，有机会分出初建和加修。</p></details></section>
 <section class="station" hidden><div class="kicker">07 / 16　台地与石基　·　<time data-min="7,5"></time></div><h3>同样是垫高，为什么有的先铺石？</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="mound2017.jpg"><figcaption>莫角山剖面</figcaption></figure><figure><img data-file="stonebase.png"><figcaption>城墙铺石</figcaption></figure></div><div><b>先看实物</b><p>先沿莫角山剖面描一遍原来的地表，看看哪侧填得厚。再看城墙基底，认出石头相互接触的那一层。</p><b>再想一层</b><p>莫角山借天然起伏向外填出宽平的台面。城墙要跨过一段段软地，底部连续铺石能帮助分散荷载。把这两张图放在一起，比单看最终有多高更容易理解工程选择。</p></div></div><details><summary>如果只为躲水，为什么要把顶面铺得这么宽？</summary><p>抬高可以避水，大片平地还可容纳成组建筑、庭院和人群活动。到公园别只爬坡，站在台顶看看要走多久才到另一端。宽度也是建筑留下的证据。</p></details></section>
 <section class="station" hidden><div class="kicker">08 / 16　反山墓地　·　<time data-min="8,7"></time></div><h3>一座富墓，怎样追问几代人的身份？</h3>
-<div class="spread"><div class="exhibit"><figure><img data-file="object4.jpg"><figcaption>反山出土玉琮王</figcaption></figure><figure><img data-file="museum0-11.png"><figcaption>反山M17玉琮</figcaption></figure></div><div><b>先看实物</b><p>看展签上的 M 和数字，M12 指第十二号墓。先找同一墓号下的琮和钺，再找 M17 的琮。记住，编号是发掘时的标识，先后要另查年代。</p><b>再想一层</b><p>第一步看同一座墓。M12 位于成排墓葬的中间，琮和钺都有神徽。第二步换一座墓。M17 也随葬了琮，说明这种礼器在这处墓地反复使用。第三步换一处墓地。卞家山的一些低等级墓葬连成形玉器也没有。三次比较，才把个人财富放回社会差异里。</p><button class="act" data-go="guide#proof">比较国家与村落协作的解释 ↗</button></div></div><details><summary>如果这些人刚好活在同一代呢？</summary><p>这正是关键。要看差异持续了几代，先用地层、器物分期和测年把墓葬分成早晚几组，再逐期比较墓地位置和礼器组合。若每期都有少数人享有相似待遇，便支持等级长期延续。若要进一步谈家族世袭，还需结合亲缘、年龄和儿童墓待遇。M12 和 M17 这两个编号本身回答不了代数。</p></details></section>
+<div class="spread"><div class="exhibit"><figure><img data-file="object4.jpg"><figcaption>反山出土玉琮王</figcaption></figure><figure><img data-file="museum0-11.png"><figcaption>反山M17玉琮</figcaption></figure></div><div><b>先看实物</b><p>看展签上的 M 和数字，M12 指第十二号墓。先找同一墓号下的琮和钺，再找 M17 的琮。记住，编号是发掘时的标识，先后要另查年代。</p><b>再想一层</b><p>第一步看同一座墓。M12 位于成排墓葬的中间，琮和钺都有神徽。第二步换一座墓。M17 也随葬了琮，说明这种礼器在这处墓地反复使用。第三步换一处墓地。卞家山的一些低等级墓葬连成形玉器也没有。三次比较，才把个人财富放回社会差异里。</p><p class="note-add"><b>现场讲解补充：</b>反山「以中为尊」，M20 棺盖上方复原出 3 件玉柱形器；东北瑶山祭坛四角对应两分两至，13 座墓分南排男 7、北排女 6。<a href="#note-09" class="jump-note">看实地讲义 ↗</a></p><button class="act" data-go="guide#proof">比较国家与村落协作的解释 ↗</button></div></div><details><summary>如果这些人刚好活在同一代呢？</summary><p>这正是关键。要看差异持续了几代，先用地层、器物分期和测年把墓葬分成早晚几组，再逐期比较墓地位置和礼器组合。若每期都有少数人享有相似待遇，便支持等级长期延续。若要进一步谈家族世袭，还需结合亲缘、年龄和儿童墓待遇。M12 和 M17 这两个编号本身回答不了代数。</p></details></section>
 <section class="station" hidden><div class="kicker">09 / 16　嵌玉漆器　·　<time data-min="6,5"></time></div><h3>为什么旧展签叫杯，后来有人复原成壶？</h3>
 <div class="spread"><div class="exhibit"><figure><img data-file="04-lacquer-cup.jpg"><figcaption>展厅中的杯形复制品</figcaption></figure><figure><img data-file="plate3.jpg"><figcaption>漆器图版对照</figcaption></figure></div><div><b>先看实物</b><p>先找最大的白色玉粒，沿周围的小玉粒绕一圈。再看口沿，想象木头消失后，哪些部分还能留下原来的相对位置。</p><b>再想一层</b><p>反山这件漆器出土时，木胎已经腐朽，漆皮和玉粒还在。考古人员把周围的土一起提取，保住了这些碎片的位置。后来研究者根据器形和纹样重新拼合，提出宽把、带流的壶形复原。流就是倒水的嘴。</p></div></div><details><summary>如果把玉粒洗干净、装进一只盒子，会损失什么？</summary><p>材料都保住了，可哪颗在口沿、哪颗围成旋纹、哪一片可能连接把手，这些信息就丢了。再回看上一站，墓中玉器的位置和玉粒的位置同样珍贵。</p></details></section>
 <section class="station" hidden><div class="kicker">10 / 16　玉琮与玉璧　·　<time data-min="7,5"></time></div><h3>同样要钻孔，为什么一个看边，一个看角？</h3>
@@ -156,6 +184,21 @@ footer{padding-bottom:110px!important}
 <div class="tabs" id="times"></div><div id="stops"></div>
 <button class="act" data-go="guide#route">查看原行程与现场清单</button>
 <h3>回程时，试着讲给同行的人听</h3><details><summary>为什么五千年前这里能养起一座城？</summary><p>湿地能种稻，河道能运粮，附近山地能提供建材。村落之间已经有了分工和地位差异。粮食集中让一部分人有时间做别的事，修坝又让更多人的生计连在一起。等到宫殿、仓储、作坊和墓地在这里集聚，围城才有了更大的实际价值。</p><p>你可以换一种讲法。只要能指出哪一件展品、哪一处遗址支持你的解释，就已经读懂了这座城的一部分。</p></details>
+</article><article id="notes" data-title="实地讲义"><div class="kicker">10　/　实地讲解整理与考证　·　10 讲</div><h2>把 61 分钟现场讲解，校准成可复查的讲义</h2><p class="prose">整理自现场志愿者讲解录音（博物院 + 遗址公园），已剔除闲聊，并对照公开考古资料核对并校准了 12 处待查与口误细节。按主题筛选，或打开「只看考证补全」直读核验结果。</p>
+<div id="noteControls"><div class="tabs" id="noteTabs"><button data-cat="all" aria-pressed="true">全部 10 讲</button><button data-cat="civ">文明与发现</button><button data-cat="farm">农具与食谱</button><button data-cat="craft">器物与工艺</button><button data-cat="city">王城与水利</button><button data-cat="rite">礼制与流向</button></div><button id="onlyFacts" type="button" aria-pressed="false">只看考证补全（12 处）</button></div>
+<div id="noteList">
+<section class="noteCard" id="note-01" data-cat="civ"><div class="noteHead"><span class="noteTag">01 · 文明与发现</span><h3>文明标准</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="07-city-model.jpg"><figcaption>古城三重结构沙盘 · 城市、分化与王权</figcaption></figure><div class="noteText"><p>考古学里的「文化」指同一时期、同一区域内共享的陶器、石器、玉器与葬俗组合；「文明」则进入城市、阶级与早期国家阶段。欧美学界传统的「文明三要素」（城市、文字、冶金术）归纳自两河流域与古埃及，难以覆盖无冶金术的玛雅或无成体系文字的印加。</p><p>良渚古城距今约 5300 至 4300 年，以规模庞大的三重水城、悬殊墓葬分化与礼玉制度，实证了中华五千年文明史起点。</p><div class="factBox"><b>考证与校准 · 中华文明探源工程三大标准</b><p>补全录音待查处：判断进入文明社会的「中国方案」概括为三项核心标准——① 生产发展、人口增加，出现城市；② 社会分工与社会分化加剧，出现阶级；③ 权力不断强化，出现王权和国家（物化标志含都邑、宫殿、大墓、礼器与大型公共工程）。</p></div></div></div></section>
+<section class="noteCard" id="note-02" data-cat="civ"><div class="noteHead"><span class="noteTag">02 · 文明与发现</span><h3>发现与黑皮陶</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="bean.png"><figcaption>黑陶高柄豆 · 泥质灰胎黑皮陶工艺</figcaption></figure><div class="noteText"><p>1936 年，浙江省立西湖博物馆职员施昕更（余杭良渚人）在西湖古荡遗址见到黑陶，联想到家乡出土过同类陶器，随后申请经费回良渚一带开展三次试掘，1938 年出版《良渚——杭县第二区黑陶文化遗址初步报告》，揭开良渚考古序幕。</p><p>展厅辨识陶器抓两点：<b>泥质灰胎黑皮陶</b>内胎呈灰，烧成末期经渗碳熏黑与打磨形成致密黑皮，对比山东龙山蛋壳黑陶通体乌黑；<b>鱼鳍形鼎足</b>正面细窄、侧面宽扁如鳍，是辨识良渚至钱山漾文化传承的标志器形。</p><div class="factBox"><b>考证与校准 · 发现年份与胎釉区别</b><p>明确了 1936 年三次试掘 12 处遗址及 1938 年正式报告的时间线，并准确区分良渚「灰胎黑皮陶」与龙山「通体黑陶」。</p></div></div></div></section>
+<section class="noteCard" id="note-03" data-cat="farm"><div class="noteHead"><span class="noteTag">03 · 农具与食谱</span><h3>农具与左手微痕</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="05-stone-plow.jpg"><figcaption>双孔石犁 · 绑缚木架实现连续翻土</figcaption></figure><div class="noteText"><p>良渚农具由河姆渡时期骨耜的间断翻土，演进为连续破土的犁耕体系。平湖庄桥坟等遗址发现超 1 米长木犁底配合穿孔石犁构件，磨钝后可单独换头。</p><p>中日学者对良渚石镰刃部的单面开刃倾角、抛光光泽与划痕走向进行高倍显微分析，发现大量石镰符合左手持握收割特征，呈现高比例左手作业痕迹。</p><p>石器选料按功能区分：石镞、石刀多选用坚硬锋利的<b>硅质岩</b>；石锛、石犁与仪仗石钺则分别选<b>泥质岩、凝灰岩或玉质岩</b>。平民墓石钺开刃带崩茬作实用工具；贵族墓玉/石钺抛光不开刃，专作军权仪仗。</p><div class="factBox"><b>考证与校准 · 校准转写词「十复」</b><p>录音中的「十复」校准为<b>分体组合式石犁</b>（犁尖与犁翼分块穿孔绑缚，局部磨损可替换）；同时校准石材用途对应的岩性。</p></div></div></div></section>
+<section class="noteCard" id="note-04" data-cat="farm"><div class="noteHead"><span class="noteTag">04 · 农具与食谱</span><h3>稻作与食谱</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="rice.png"><figcaption>池中寺炭化稻谷 · 推算储量约 20 万公斤</figcaption></figure><div class="noteText"><p>莫角山南侧池中寺发掘出成片炭化稻谷，按堆积面积与厚度推算储量约 <b>20 万公斤</b>，溯源指向至少 <b>6 个不同产地</b>，反映出跨地区物资集中调配能力。</p><p>钟家港、美人地等遗址动物骨骼显示，先民肉食以家猪为主（多为 1–2 岁壮年宰杀，已出现头骨变小、躯干肥大的驯化特征），辅以梅花鹿、麋鹿（约 10%）、水牛、狗与大型淡水鳖<b>斑鳖</b>（现已极危/功能性灭绝）。植物浮选则见桃、李、梅、杏、柿、甜瓜、葫芦、菱角、芡实、橡子、酸浆及原生野葡萄属植物。</p><div class="factBox"><b>考证与校准 · 三处细节校准</b><p>① 区分两项水稻指标：判别驯化「不落粒」看<b>小穗轴断口</b>（野生光滑、栽培撕裂）；土壤高密度<b>扇形植硅体</b>证规模稻作。<br>② 肉食占比校准：可鉴定哺乳动物骨骼中<b>家猪占 70%–80% 以上</b>。<br>③ 植物名校准：录音「玄沟子」实为<b>悬钩子</b>（野生树莓/覆盆子）；出土葡萄为中国本土野生种，早于汉代引入的欧亚种。</p></div></div></div></section>
+<section class="noteCard" id="note-05" data-cat="craft"><div class="noteHead"><span class="noteTag">05 · 器物与工艺</span><h3>纺织、酒具与嵌玉漆器</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="04-lacquer-cup.jpg"><figcaption>反山嵌玉漆器复原件 · 木胎黑红漆与玉粒镶嵌</figcaption></figure><div class="noteText"><p>上海青浦福泉山<b>吴家场墓地（M204）</b>出土整根象牙浅浮雕细刻神人兽面纹权杖，体现稀有有机质礼器的存在；墓葬亦见抛光如玉的野猪獠牙佩饰。</p><p>陶纺轮配合贵族墓成套<b>玉织机端饰</b>（定经杆、综杆、打纬刀、卷布轴），证明当时已使用踞织机织麻布与编草席。江南饱水缺氧环境（「干千年，湿万年，不干不湿就半年」）使草席与木构得以保存至今。</p><p>酒具配套齐全：<b>袋足陶鬶</b>三只空心尖足插火塘稳固并增受热面用于温酒；余杭黄路头遗址<b>陶滤酒器</b>上钵粗滤米糟、下格沉淀出清酒。<b>反山 M12 嵌玉漆器</b>先整木雕胎开槽，再黑漆打底、朱红漆叠髹阴干，最后嵌百余颗玉粒，比战国庄子任漆园吏早两千余年。</p><div class="factBox"><b>考证与校准 · 去掉无关议论，保留工艺坐标</b><p>仅客观记录吴家场 M204 出土象牙权杖、黄路头滤酒器与反山嵌玉漆器三层工艺年代（距今五千余年），另注后续学者提出过宽把带流壶形复原方案。</p></div></div></div></section>
+<section class="noteCard" id="note-06" data-cat="craft"><div class="noteHead"><span class="noteTag">06 · 器物与工艺</span><h3>刻符、鼍龙与微雕</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="03-inscribed-pottery.jpg"><figcaption>余杭南湖刻符黑陶罐 · 肩腹连刻 12 符号</figcaption></figure><div class="noteText"><p>南湖采集的宽肩圈足罐采用快轮拉坯成型，器形圆正，肩腹环刻 12 个符号，具记事表意特征。余杭<b>葡萄畈遗址黑皮陶宽把杯</b>外壁刻有一只长吻、利齿、圆眼、卷尾的扬子鳄，古称「鼍」（tuó，俗称鼍龙），印证全新世暖期水网生态，也为早期龙崇拜提供参照。</p><p>三厅玉璧外缘阴刻鸟立高台符号，借顶灯侧光斜看方能显影；反山 M12 玉琮王神人兽面纹在 <b>1 毫米宽度内并排刻出 5 条细线</b>，在无金属刀具条件下极具工艺难度。</p><div class="factBox"><b>考证与校准 · 刻符权威统计</b><p>补全录音未记清的数量：据良渚博物院《良渚文化刻画符号》，共收录带符器物 <b>554 件</b>（陶 536、石 11、玉 7）、符号 <b>656 个</b>；连同零散新发现逾 <b>1000 个</b>、340 余种。因缺成批重复句式与读音互证，学界审慎称「刻画符号」或「原始文字」。</p></div></div></div></section>
+<section class="noteCard" id="note-07" data-cat="city"><div class="noteHead"><span class="noteTag">07 · 王城与水利</span><h3>三重水城与莫角山</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="mound2017.jpg"><figcaption>莫角山人工堆筑剖面 · 淤泥垫底与黄土封顶</figcaption></figure><div class="noteText"><p>环太湖遗址呈明确层级：良渚古城为王都，临平玉架山、上海福泉山、苏州草鞋山、常州寺墩等地为次级区域中心（整体早于中原龙山文化及尧舜禹传说）。古城分宫殿区、内城、C 字形外郭三重围合，内城 <b>9 座城门为 8 水门 + 1 陆门</b>，城内河网通行 <b>7.35 米松木独木舟</b>与竹筏。</p><p>莫角山利用西侧天然丘陵削整，河道青灰淤泥垫填低洼并铺木龙骨格子固基（反映统一施工尺度），外封纯净黄土夯筑至约 10 米高。台上筑大莫角山、小莫角山、乌龟山三台，中间夹数万平方米<b>土沙交替十余层夯筑的沙土广场</b>配暗沟渗水，推测为集会祭祀场地。内城墙底铺棱角石块上夯黄土；河岸设双层木桩挡板护岸；水井采用榫卯井字木圈。</p><div class="factBox"><b>考证与校准 · 故宫面积换算与「姜家山」</b><p>① 按故宫约 72 万㎡换算：莫角山（约 30 万㎡）实为 <b>0.42 个故宫</b>（40 多个足球场）；内城（约 300 万㎡）约 <b>4 个故宫</b>；外郭合围（630–800 万㎡）约 <b>8–11 个故宫</b>。录音把莫角山误记为两个故宫。<br>② 录音所提「江家山」实为莫角山西侧的<b>姜家山</b>高等级贵族墓地，等级仅次于反山王陵。</p></div></div></div></section>
+<section class="noteCard" id="note-08" data-cat="city"><div class="noteHead"><span class="noteTag">08 · 王城与水利</span><h3>水利与巨木水运</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="grass.png"><figcaption>草裹泥模拟件 · 长草裹湿泥兼顾抗拉与防渗</figcaption></figure><div class="noteText"><p>外围水利系统由谷口高坝、山前长堤（塘山）与平原低坝组成，已知坝址超 30 处。坝体核心层用「草裹泥」码放：长草纵包湿泥、横捆成包，兼顾抗拉韧性、定位与防渗。</p><p>关于水坝功能，早期研究重点讨论拦蓄山洪与防涝。后续水文与考古分析进一步提示，高低坝蓄水成库、抬高水位后，能将西部山林与都城水系连成航道。从山区浮运重型石材与长木柱进城，大幅降低了陆运人力消耗。</p><div class="factBox"><b>考证与校准 · 钟家港巨木长度</b><p>确认录音「27 米还是 17 米」：莫角山东侧<b>钟家港古河道</b>出土多根大型木构件，<b>最长一根达 17.2 米</b>，部分木料带拖拽捆绑用的「牛鼻穿」。</p></div></div></div></section>
+<section class="noteCard" id="note-09" data-cat="rite"><div class="noteHead"><span class="noteTag">09 · 礼制与流向</span><h3>王陵、立柱与观象</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="object4.jpg"><figcaption>反山 M12 玉琮王局部 · 核心王陵出土重器</figcaption></figure><div class="noteText"><p>「反山」系当地民间土名，形容低洼水田中隆起如翻覆小丘的人工土墩（方言「反/翻」相通）。墓葬讲究以中为尊，核心大墓随葬品最为丰厚。</p><p>反山 M20 等大墓发掘复原中，独木舟式弧底木棺盖上方纵向等距放着 <b>3 件玉柱形器</b>（立柱端饰）；木棺腐朽坍塌后滚落一侧。部分学者推测它们与祭祀或沟通天地的立柱礼仪有关。</p><p>古城东北约 5 公里的<b>瑶山遗址</b>为坛墓一体：矩形祭坛四角对应当地<b>春分、秋分、夏至、冬至</b>的日出日落方位，可观象授时指导稻作。后期在祭坛上营建 13 座大墓，整齐分为南北两排。</p><div class="factBox"><b>考证与校准 · 瑶山南北两排与数量</b><p>回应录音疑问「为何女墓少」：瑶山 13 座大墓为<b>南排 7 座</b>（多随葬玉钺，男性首领）与<b>北排 6 座</b>（多随葬玉璜、纺轮，女性贵族），数量基本对等（7 比 6）。</p></div></div></div></section>
+<section class="noteCard" id="note-10" data-cat="rite"><div class="noteHead"><span class="noteTag">10 · 礼制与流向</span><h3>黄粉土层与玉琮流向</h3><button class="noteSpeak" type="button">▷ 朗读本讲</button></div><div class="noteBody"><figure><img data-file="plate2.jpg"><figcaption>杭州、上海与成都金沙玉琮跨地域对照</figcaption></figure><div class="noteText"><p>玉琮由早期圆筒形<b>玉镯</b>（如张陵山镯形琮）逐步在四壁凸出转角演变而来，最终定型为<b>外方、内圆、上下带凸出圆台（射口）</b>的规范礼器；后世「天圆地方」解读主要形成于汉代以后。</p><p>距今约 4300 至 4200 年前后极端水患加剧，低洼稻田与聚落受淹，古城核心逐步废弃。但部分人口向外迁徙，将玉琮与礼仪传统传播到山西陶寺、河南殷墟、江西靖安及四川成都平原等地。</p><div class="factBox"><b>考证与校准 · 两处关键修正</b><p>① <b>洪泛层厚度</b>：良渚晚期文化层上方普遍覆盖的黄粉土（小粉土）洪泛沉积层实测厚约 <b>0.5–1 米</b>（口述「10 米」疑与莫角山高台高度混记）。<br>② <b>十节玉琮出土地</b>：著名十节神人兽面纹玉琮出土于<b>成都金沙遗址</b>（晚于三星堆主体期），制作年代多定为良渚文化时期。</p></div></div></div></section>
+</div>
+<div class="noteFootCheck"><h3>下次核对点位</h3><p>一厅找葡萄畈宽把杯扬子鳄（鼍龙）刻纹与南湖罐 12 符号；二厅沙盘看莫角山西侧反山与姜家山、东侧钟家港 17.2 米巨木水路；三厅侧光看玉璧 12 点钟外缘鸟立高台符与吴家场象牙权杖图版；公园南城墙看铺石基础剖面、莫角山看沙土广场坡度。</p></div>
 </article><footer class="wrap"><h3>随时重看</h3><div class="tools"><button data-go="map">卫星地图</button><button data-go="album">器物图集</button><button data-go="jade">神徽图层</button><button data-go="guide">三小时导览</button><a href="#hero">回到开头 ↑</a></div>
 <p>馆藏与现场照片取自原行程图库、良渚博物院图文及原导览所引资料。神徽辅助图含 AI 复原，地形推演使用现代高程，色块表达可能的分工。点开各专题可对照原图和出处；图片已拆包按需加载，外部资料需联网。</p>
 <a href="https://whc.unesco.org/en/list/1592/">世界遗产档案</a><a href="https://www.lzmuseum.cn/LiangBoXinWen/2023744235744.html">稻谷与草裹泥</a><a href="https://www.lzmuseum.cn/QiTa1/2026825302829.html">博物院资料</a><a href="https://www.lzsite.cn/wap/details.aspx?id=2186">古城考古</a><a href="https://www.lzsite.cn/YiZhiGaiKuang/2023233265238.html">谷口高坝</a><a href="https://doi.org/10.1126/sciadv.abi9275">气候研究</a></footer>
@@ -229,7 +272,7 @@ setPace(0);readPiece(0,false)
 (()=>{
 const put=(el,where,html)=>el.insertAdjacentHTML(where,html)
 put(q('#drawer'),'afterend','<button id="contents" aria-expanded="false">目录 ☰</button><div id="menu" hidden></div>')
-q('#menu').innerHTML=chapters.map((a,i)=>'<a href="#'+a.id+'">0'+(i+1)+'　'+a.dataset.title+'</a>').join('')+'<button id="again">从头阅读</button><a href="../">← 返回行程页</a>'
+q('#menu').innerHTML=chapters.map((a,i)=>'<a href="#'+a.id+'">'+String(i+1).padStart(2,'0')+'　'+a.dataset.title+'</a>').join('')+'<button id="again">从头阅读</button><a href="../">← 返回行程页</a>'
 function menu(open){q('#menu').hidden=!open;q('#contents').setAttribute('aria-expanded',open)}
 q('#contents').onclick=()=>menu(q('#menu').hidden)
 document.addEventListener('click',e=>{if(!e.target.closest('#contents'))menu(false)})
@@ -317,7 +360,7 @@ q('#listen').onclick=()=>{
  speak()
 }
 document.addEventListener('click',e=>{if(e.target.closest('#nextPiece,#prevPiece,[data-index],#stops button,header a'))stop()},true)
-const key='liangzhu.guide.3',ids=['region','rainTabs','ages','eras']
+const key='liangzhu.guide.4',ids=['region','rainTabs','ages','eras']
 let saved=null,ready=false
 try{saved=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){
@@ -700,6 +743,76 @@ rstyle.textContent+='.sceneThumbs{display:grid;grid-template-columns:repeat(auto
     window.addEventListener('scroll',chk,{passive:true});chk();
   }
   new MutationObserver(paintDock).observe(modal,{attributes:true,attributeFilter:['open']});
+
+  // 4) #notes 实地讲义：分类筛选、只看考证补全、逐讲语音朗读（与馆内朗读互斥）
+  const notesSec=q('#notes');
+  if(notesSec){
+    const noteTabs=[...notesSec.querySelectorAll('#noteTabs button')];
+    const cards=[...notesSec.querySelectorAll('.noteCard')];
+    const onlyFacts=q('#onlyFacts');
+    noteTabs.forEach(btn=>btn.addEventListener('click',()=>{
+      const cat=btn.dataset.cat;
+      noteTabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      cards.forEach(c=>{c.hidden=!(cat==='all'||c.dataset.cat===cat);});
+    }));
+    if(onlyFacts){
+      onlyFacts.addEventListener('click',()=>{
+        const active=notesSec.classList.toggle('facts-only');
+        onlyFacts.setAttribute('aria-pressed',String(active));
+      });
+    }
+    let activeSpeakBtn=null,noteToken=0;
+    function stopNoteSpeak(){
+      if(activeSpeakBtn){
+        noteToken++;
+        window.speechSynthesis?.cancel();
+        activeSpeakBtn.textContent='▷ 朗读本讲';
+        activeSpeakBtn.setAttribute('aria-pressed','false');
+        activeSpeakBtn=null;
+      }
+    }
+    // 点击馆内朗读前先停止讲义朗读
+    q('#listen')?.addEventListener('click',stopNoteSpeak,true);
+    notesSec.querySelectorAll('.noteSpeak').forEach(btn=>{
+      btn.setAttribute('aria-pressed','false');
+      btn.addEventListener('click',()=>{
+        const synthApi=window.speechSynthesis;
+        if(!synthApi||!window.SpeechSynthesisUtterance){btn.textContent='当前不支持朗读';return;}
+        if(activeSpeakBtn===btn){stopNoteSpeak();return;}
+        stopNoteSpeak();
+        q('#quiet')?.click();
+        const card=btn.closest('.noteCard');
+        const parts=[card.querySelector('h3')?.textContent||''];
+        if(notesSec.classList.contains('facts-only')){
+          parts.push(card.querySelector('.factBox')?.textContent||'');
+        }else{
+          card.querySelectorAll('.noteText>p,.factBox').forEach(el=>parts.push(el.textContent));
+        }
+        const words=parts.map(s=>s.trim()).filter(Boolean);
+        const token=++noteToken;
+        activeSpeakBtn=btn;
+        btn.textContent='■ 停止朗读';
+        btn.setAttribute('aria-pressed','true');
+        function nextUtter(){
+          if(token!==noteToken)return;
+          if(!words.length){stopNoteSpeak();return;}
+          const u=new SpeechSynthesisUtterance(words.shift());
+          u.lang='zh-CN';u.rate=0.95;
+          const v=synthApi.getVoices().filter(x=>/^zh[-_]CN/i.test(x.lang)).sort((a,b)=>b.localService-a.localService)[0];
+          if(v)u.voice=v;
+          u.onend=nextUtter;
+          u.onerror=()=>{if(token===noteToken)stopNoteSpeak();};
+          synthApi.speak(u);
+        }
+        nextUtter();
+      });
+    });
+    // 从展站跳到 #note-0X 时确保全部筛选已恢复显示
+    document.querySelectorAll('.jump-note').forEach(a=>a.addEventListener('click',()=>{
+      const allTab=noteTabs[0];
+      if(allTab&&allTab.getAttribute('aria-pressed')!=='true')allTab.click();
+    }));
+  }
 })();
 
 </script></body></html>
